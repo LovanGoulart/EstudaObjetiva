@@ -1,6 +1,11 @@
 .venv/
+venv/
 __pycache__/
 *.pyc
-instance/
-.env
 .pytest_cache/
+instance/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+backups/

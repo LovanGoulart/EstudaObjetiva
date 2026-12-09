@@ -1,0 +1,56 @@
+{
+  "version": "1.1.0",
+  "prepared_date": "2026-12-09",
+  "questions_total": 313,
+  "questions_active": 302,
+  "questions_review": 11,
+  "glossary_terms": 452,
+  "exams": [
+    {
+      "name": "Candiota",
+      "count": 27
+    },
+    {
+      "name": "Dezesseis de Novembro",
+      "count": 34
+    },
+    {
+      "name": "FEAS Curitiba",
+      "count": 50
+    },
+    {
+      "name": "Guaraniaçu",
+      "count": 34
+    },
+    {
+      "name": "Mato Rico",
+      "count": 26
+    },
+    {
+      "name": "Portão",
+      "count": 37
+    },
+    {
+      "name": "Santa Leopoldina",
+      "count": 34
+    },
+    {
+      "name": "Sentinela do Sul",
+      "count": 37
+    },
+    {
+      "name": "Tapes",
+      "count": 34
+    }
+  ],
+  "answer_key_cross_checks": 313,
+  "answer_key_mismatches": 0,
+  "automated_tests_passed": 16,
+  "external_exam_imported": false,
+  "extra_exam_link": "Rio Negro/PR 2025",
+  "notes": [
+    "Questões enviadas pelo usuário; comentários editoriais independentes.",
+    "Revisão editorial não significa anulação oficial.",
+    "Sem dados de contas ou histórico incluídos na distribuição."
+  ]
+}

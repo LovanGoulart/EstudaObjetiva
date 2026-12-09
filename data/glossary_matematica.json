@@ -1,0 +1,407 @@
+[
+  {
+    "term": "Regra de três",
+    "category": "Matemática",
+    "definition": "Método para encontrar um valor desconhecido em uma relação proporcional entre grandezas.",
+    "example": "Se 3 cadernos custam R$ 12, então 5 custam 12×5/3 = R$ 20.",
+    "tip": "Antes de multiplicar, verifique se a relação é direta ou inversa.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Proporcionalidade direta",
+    "category": "Matemática",
+    "definition": "Duas grandezas variam na mesma razão: multiplicar uma por um fator multiplica a outra pelo mesmo fator.",
+    "example": "Dobrar o número de máquinas iguais dobra a produção no mesmo tempo.",
+    "tip": "A razão entre as grandezas permanece constante.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Proporcionalidade inversa",
+    "category": "Matemática",
+    "definition": "Duas grandezas variam em fatores inversos; seu produto permanece constante.",
+    "example": "Para a mesma tarefa, dobrar trabalhadores de igual produtividade reduz o tempo à metade.",
+    "tip": "Mais trabalhadores e menos tempo: relação inversa, mantidas as demais condições.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Razão e proporção",
+    "category": "Matemática",
+    "definition": "Razão é uma divisão que compara duas grandezas; proporção é a igualdade entre razões.",
+    "example": "A razão 2:3 significa que, para cada 2 unidades da primeira grandeza, há 3 da segunda.",
+    "tip": "A ordem importa: 2/3 é diferente de 3/2.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Porcentagem",
+    "category": "Matemática",
+    "definition": "Razão cuja base é cem. p% equivale a p/100.",
+    "example": "15% de 200 = 0,15×200 = 30.",
+    "tip": "Identifique sempre o valor que representa 100%.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Percentuais sucessivos",
+    "category": "Matemática",
+    "definition": "Porcentagens aplicadas em sequência sobre valores que mudam.",
+    "example": "Aumentar 10% e depois diminuir 10% transforma 100 em 110 e depois em 99.",
+    "tip": "Multiplique fatores, como 1,10 e 0,90; não some automaticamente taxas.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Juros simples",
+    "category": "Matemática",
+    "definition": "Regime em que os juros de cada período são calculados sobre o capital inicial.",
+    "example": "C=1.000, i=2% ao mês e t=3 meses: J=1.000×0,02×3=60.",
+    "tip": "Fórmulas: J=Cit e M=C+J.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Juros compostos",
+    "category": "Matemática",
+    "definition": "Regime em que os juros de cada período são incorporados ao saldo, que serve de base para o próximo.",
+    "example": "1.000 a 10% por dois períodos: 1.000×1,10²=1.210.",
+    "tip": "Fórmula: M=C(1+i)ⁿ.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Capital",
+    "category": "Matemática",
+    "definition": "Valor inicial de uma aplicação ou empréstimo, antes da incidência de juros.",
+    "example": "Aplicar R$ 800 significa iniciar com capital C=800.",
+    "tip": "Capital não é sinônimo de montante.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Montante",
+    "category": "Matemática",
+    "definition": "Valor acumulado, formado pelo capital mais os juros.",
+    "example": "Capital de 800 e juros de 40 resultam em montante de 840.",
+    "tip": "Quando pedir o total pago ou resgatado, normalmente pede o montante.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Taxa de juros",
+    "category": "Matemática",
+    "definition": "Razão que expressa o juro relativo ao capital ou saldo em um período.",
+    "example": "2,5% ao mês corresponde a 0,025 em um cálculo mensal.",
+    "tip": "Taxa mensal exige tempo em meses, salvo conversão adequada do regime.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Probabilidade",
+    "category": "Matemática",
+    "definition": "Medida da chance de um evento. Em espaços equiprováveis, é a quantidade de casos favoráveis dividida pelos possíveis.",
+    "example": "Em um dado honesto, tirar um número par tem probabilidade 3/6=1/2.",
+    "tip": "Verifique a hipótese de resultados igualmente prováveis.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Espaço amostral",
+    "category": "Matemática",
+    "definition": "Conjunto de todos os resultados possíveis de um experimento aleatório.",
+    "example": "No lançamento de um dado: {1,2,3,4,5,6}.",
+    "tip": "Conte o universo completo, não apenas os resultados desejados.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Sem reposição",
+    "category": "Matemática",
+    "definition": "Retirada em que o elemento escolhido não volta ao conjunto antes da próxima escolha.",
+    "example": "De 10 bolas, após a primeira retirada restam 9 para a segunda.",
+    "tip": "Atualize numerador e denominador conforme o que foi retirado.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Análise combinatória",
+    "category": "Matemática",
+    "definition": "Conjunto de métodos para contar possibilidades sem enumerá-las uma a uma.",
+    "example": "Com 3 camisas e 2 calças, há 3×2=6 combinações de roupa.",
+    "tip": "Pergunte se a ordem importa e se há repetição.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Princípio multiplicativo",
+    "category": "Matemática",
+    "definition": "Quando uma tarefa possui etapas sucessivas, o total de possibilidades resulta da multiplicação das escolhas de cada etapa.",
+    "example": "4 opções de ida e 3 de volta produzem 12 pares de trajetos.",
+    "tip": "Some em alternativas excludentes; multiplique em etapas combinadas.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Fatorial",
+    "category": "Matemática",
+    "definition": "Produto dos inteiros positivos de 1 até n; por definição, 0!=1.",
+    "example": "5!=5×4×3×2×1=120.",
+    "tip": "Cancele fatores comuns para evitar contas enormes.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Arranjo",
+    "category": "Matemática",
+    "definition": "Escolha ordenada de parte de um conjunto. No arranjo simples, não há repetição.",
+    "example": "Um pódio de 3 pessoas entre 5 tem A(5,3)=5×4×3=60 possibilidades.",
+    "tip": "A ordem distingue resultados: ABC e BAC são diferentes.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Combinação",
+    "category": "Matemática",
+    "definition": "Escolha de elementos em que a ordem não distingue os grupos.",
+    "example": "Uma dupla entre 5 pessoas pode ser escolhida de C(5,2)=10 maneiras.",
+    "tip": "Fórmula sem repetição: C(n,p)=n!/[p!(n−p)!].",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Permutação",
+    "category": "Matemática",
+    "definition": "Ordenação de todos os elementos considerados.",
+    "example": "Ordenar 4 livros diferentes: 4!=24 possibilidades.",
+    "tip": "Se existem elementos repetidos, divida pelos fatoriais das repetições.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Anagrama",
+    "category": "Matemática",
+    "definition": "Reordenação das letras de uma palavra, formando ou não outra palavra com sentido.",
+    "example": "ANA possui 3!/2!=3 anagramas diferentes.",
+    "tip": "Letras iguais não geram novas ordenações quando trocam entre si.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Progressão aritmética",
+    "category": "Matemática",
+    "definition": "Sequência em que a diferença entre termos consecutivos é constante; essa diferença é a razão.",
+    "example": "5, 8, 11, 14 tem razão 3.",
+    "tip": "Termo geral: aₙ=a₁+(n−1)r. Soma: Sₙ=n(a₁+aₙ)/2.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Sequências lógicas",
+    "category": "Matemática",
+    "definition": "Listas de elementos organizados segundo um padrão a ser identificado.",
+    "example": "2,5,11,23 segue a regra próximo=anterior×2+1.",
+    "tip": "Verifique todos os termos e considere operações alternadas.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Equações",
+    "category": "Matemática",
+    "definition": "Igualdades que contêm incógnitas e são satisfeitas por determinados valores.",
+    "example": "2x+3=11 é satisfeita por x=4.",
+    "tip": "Faça a mesma operação nos dois lados para manter a igualdade.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Sistema de equações",
+    "category": "Matemática",
+    "definition": "Conjunto de equações que precisam ser satisfeitas simultaneamente.",
+    "example": "x+y=10 e x−y=2 dão x=6 e y=4.",
+    "tip": "Você pode usar substituição ou adição para eliminar uma incógnita.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Equação do segundo grau",
+    "category": "Matemática",
+    "definition": "Equação da forma ax²+bx+c=0, com a diferente de zero.",
+    "example": "x²−5x+6=0 tem raízes 2 e 3.",
+    "tip": "Soma das raízes: −b/a; produto: c/a.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Raiz de uma equação",
+    "category": "Matemática",
+    "definition": "Valor da incógnita que torna a igualdade verdadeira.",
+    "example": "Na equação x²−9=0, as raízes são 3 e −3.",
+    "tip": "Substituir a raiz na equação é uma boa conferência.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Estatística",
+    "category": "Matemática",
+    "definition": "Área que organiza, resume e interpreta dados.",
+    "example": "Uma lista de notas pode ser resumida pela média, mediana e moda.",
+    "tip": "As três medidas podem apresentar valores diferentes.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Média aritmética",
+    "category": "Matemática",
+    "definition": "Soma dos valores dividida pela quantidade de valores.",
+    "example": "Notas 4,6,8: média=(4+6+8)/3=6.",
+    "tip": "Para recuperar a soma, multiplique média por quantidade.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Média ponderada",
+    "category": "Matemática",
+    "definition": "Média em que cada valor é multiplicado por um peso; a soma desses produtos é dividida pela soma dos pesos.",
+    "example": "Notas 5 e 8, com pesos 1 e 2: média=(5×1+8×2)/3=7.",
+    "tip": "O denominador é a soma dos pesos.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Mediana",
+    "category": "Matemática",
+    "definition": "Valor central da lista ordenada. Com quantidade par de dados, usa-se a média dos dois valores centrais.",
+    "example": "Para 2,4,8,10, a mediana é (4+8)/2=6.",
+    "tip": "Ordene a lista antes de localizar o meio.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Moda",
+    "category": "Matemática",
+    "definition": "Valor ou valores de maior frequência em um conjunto de dados.",
+    "example": "Em 2,3,3,5, a moda é 3.",
+    "tip": "Pode haver mais de uma moda ou nenhuma moda única.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Conjuntos",
+    "category": "Matemática",
+    "definition": "Coleções de elementos; cada elemento distinto é contado uma vez.",
+    "example": "A={1,2,3} contém três elementos.",
+    "tip": "Repetir um elemento na descrição não aumenta a quantidade de elementos do conjunto.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Interseção",
+    "category": "Matemática",
+    "definition": "Conjunto dos elementos comuns a dois ou mais conjuntos.",
+    "example": "Se A={1,2,3} e B={2,3,4}, A∩B={2,3}.",
+    "tip": "Interseção significa pertencer a ambos.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "União",
+    "category": "Matemática",
+    "definition": "Conjunto dos elementos que pertencem a pelo menos um dos conjuntos considerados.",
+    "example": "{1,2}∪{2,3}={1,2,3}.",
+    "tip": "Para dois conjuntos finitos: |A∪B|=|A|+|B|−|A∩B|.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Subconjunto",
+    "category": "Matemática",
+    "definition": "Conjunto cujos elementos também pertencem a outro conjunto.",
+    "example": "{1,3} é subconjunto de {1,2,3}.",
+    "tip": "Um conjunto com n elementos tem 2ⁿ subconjuntos.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Número primo",
+    "category": "Matemática",
+    "definition": "Número natural maior que 1 que possui exatamente dois divisores positivos: 1 e ele mesmo.",
+    "example": "2,3,5,7 e 11 são primos.",
+    "tip": "O 1 não é primo; o 2 é o único primo par.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Geometria plana",
+    "category": "Matemática",
+    "definition": "Estudo de figuras em duas dimensões, como triângulos, retângulos e círculos.",
+    "example": "Um retângulo de 3 m por 4 m tem área de 12 m² e perímetro de 14 m.",
+    "tip": "Diferencie medida da superfície e medida do contorno.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Área",
+    "category": "Matemática",
+    "definition": "Medida da superfície de uma figura.",
+    "example": "Retângulo: base×altura. Quadrado: lado².",
+    "tip": "Unidades de área são quadradas: cm², m², km².",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Perímetro",
+    "category": "Matemática",
+    "definition": "Soma das medidas dos lados que formam o contorno de uma figura plana.",
+    "example": "Retângulo de lados 3 e 5: perímetro=2(3+5)=16.",
+    "tip": "Perímetro usa unidade de comprimento, não unidade quadrada.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Geometria espacial",
+    "category": "Matemática",
+    "definition": "Estudo de sólidos em três dimensões, incluindo suas áreas e volumes.",
+    "example": "Um cilindro tem duas bases circulares e uma superfície lateral.",
+    "tip": "Volume ocupa espaço; área mede superfícies.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Área lateral do cilindro",
+    "category": "Matemática",
+    "definition": "Medida da superfície curva lateral de um cilindro circular reto, sem as bases.",
+    "example": "Para raio 2 e altura 5: A=2πrh=20π.",
+    "tip": "Também pode usar A=πdh, pois d=2r.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Unidades de medida",
+    "category": "Matemática",
+    "definition": "Padrões para representar grandezas como comprimento, área, volume e tempo.",
+    "example": "1 km=1.000 m; 1 km²=1.000.000 m²; 1 h=60 min.",
+    "tip": "O fator de conversão depende da grandeza, não só do prefixo.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Funções",
+    "category": "Matemática",
+    "definition": "Relações que associam a cada elemento do domínio exatamente um valor de saída.",
+    "example": "Se cada peça custa 12 reais, C(x)=12x.",
+    "tip": "Teste a regra em mais de uma linha da tabela.",
+    "aliases": [],
+    "references": []
+  },
+  {
+    "term": "Raciocínio lógico",
+    "category": "Matemática",
+    "definition": "Uso de relações e condições para chegar a conclusões coerentes.",
+    "example": "Se A vem antes de B e B antes de C, a ordem é A,B,C.",
+    "tip": "Uma conclusão deve satisfazer todas as pistas, não apenas uma.",
+    "aliases": [],
+    "references": []
+  }
+]

@@ -1,119 +1,238 @@
-# EstudaObjetiva 2.0 — Novo Cabrais/RS
+# Foco Concurso
 
-Aplicativo pessoal de preparação para o cargo de **Técnico em Informática** (Instituto Objetiva, prova prevista em **10/01/2027**). Projeto em **Python, Flask, SQLite, HTML, CSS, JavaScript e PWA**, com interface responsiva em português do Brasil.
+Sistema de estudo em **Python, Flask, SQLite, HTML, CSS e JavaScript**, com questões transcritas dos cadernos enviados da banca Objetiva. Não exige assinatura, chave de API, serviço de IA, Node.js ou etapa de compilação para funcionar.
 
-## Funcionalidades
+## Versão 1.1 — azul, responsiva e no padrão brasileiro
 
-- **Painel:** conteúdos concluídos, tempo estudado, revisões, contagem regressiva, média e evolução nas provas.
-- **Conteúdo programático:** 181 tópicos divididos nas cinco matérias do edital; status Pendente, Estudando ou Concluído; anotações por assunto; busca, filtros e revisões espaçadas (1, 7 e 30 dias).
-- **Plano livre:** objetivos sem datas obrigatórias. Permite adicionar, editar, concluir e reabrir objetivos; não oferece exclusão de conteúdos.
-- **Banco de provas — 11 cadernos:** nove provas anteriores fornecidas pelo usuário e dois simulados autorais; responder dentro do aplicativo, salvar e continuar depois, refazer quantas vezes quiser, conferir gabarito e registrar anotações por questão.
-- **Simulados autorais:** 40 questões de múltipla escolha, textos e alternativas nativos no app, explicação individual e pontuação de acordo com o edital: 2 pontos nas quatro primeiras disciplinas, 4 em Conhecimentos Específicos, total 100.
-- **Provas antigas:** páginas originais convertidas em imagens para leitura dentro do aplicativo, com navegação sincronizada ao número da questão, cartão de respostas, correção por gabarito fornecido e aproveitamento percentual. O sistema não atribui pesos do edital novo a provas antigas com estrutura diferente. As explicações individuais das provas antigas não acompanham o gabarito enviado; o aplicativo indica isso claramente, e permite registrar o raciocínio no campo de notas.
-- **Sem gabarito:** Candiota/RS 2023 permite responder, salvar e revisar as marcações, mas não recebe nota inventada.
-- **Planos de aula:** 19 roteiros práticos por disciplina, com objetivos, conteúdos, exercícios sugeridos, anotações e opção de marcar concluído. Sem dias ou horários obrigatórios.
-- **Legislação e arquivos:** resumo de legislação, edital, links para textos oficiais e inclusão de PDFs próprios (até 10 MB) com leitura dentro da tela.
-- **Registros:** horas dedicadas, simulados avulsos e resultados de provas realizadas dentro do aplicativo.
-- **Backup em JSON:** inclui tópicos, notas, revisões, aulas, tentativas e anotações por questão. Documentos PDF que você enviar devem ser guardados separadamente em `instance/arquivos`.
-- **PWA:** instalável em Android e desktop; iOS pelo menu Compartilhar > Adicionar à Tela de Início. Dados são armazenados no servidor (não há gravação offline nem push neste pacote).
+A interface usa azul-marinho na estrutura, azul nas ações e fundos azuis claros. Questões, revisão, simulados, resultados, ranking, glossário, fontes, preferências e janelas de cadastro/consulta se adaptam à largura disponível. No celular, o ranking se transforma em cartões, os campos têm fontes maiores e os controles oferecem espaço para toque.
 
-## Instalação no Windows
+Datas completas aparecem em **dd/mm/aaaa**, horários no formato de **24 horas**, com fuso **America/Sao_Paulo**, e números no padrão brasileiro, como **1.234,56** e **87,5%**. Essa apresentação independe do idioma configurado no navegador. Os formatos estruturados da API e dos arquivos de exportação continuam próprios para processamento por software.
 
-Requer Python 3.10 ou superior. Extraia o ZIP e, na pasta do projeto:
+### Atualizar uma instalação anterior
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python app.py
-```
+Encerre o programa local, extraia o pacote atualizado e substitua os arquivos do projeto, **preservando a pasta `instance/`**, que contém suas contas e seu histórico. Essa pasta não é incluída no ZIP. Abra novamente o iniciador. No PythonAnywhere, envie os arquivos atualizados e clique em **Reload** na aba Web. Os endereços dos estilos e scripts incluem a versão para carregar o novo visual.
 
-Acesse **http://127.0.0.1:5000**. No Windows, se o PowerShell bloquear a ativação, execute o arquivo `iniciar_windows.bat` que já acompanha o projeto.
+## Comece no Windows
 
-## Atualização no PythonAnywhere SEM APAGAR DADOS
+1. Instale **Python 3.10 ou superior** em [python.org](https://www.python.org/downloads/). Marque a opção **Add Python to PATH**.
+2. Extraia o ZIP inteiro para uma pasta; não execute o programa dentro do ZIP.
+3. Abra **INICIAR_WINDOWS.bat**. Na primeira vez, ele instala as dependências em um ambiente isolado. Essa instalação precisa de internet.
+4. O navegador abrirá em **http://127.0.0.1:8000**. Clique em **Criar minha conta** para começar. Não há conta ou senha padrão.
 
-1. Em **Files**, faça backup de `/home/SEU_USUARIO/EstudaObjetiva/instance/estudos.db` e da pasta `instance/arquivos`, se houver.
-2. Envie os arquivos e pastas do ZIP **para a raiz existente** `~/EstudaObjetiva`, preservando **a pasta `instance` existente**. Não crie uma segunda subpasta `EstudaObjetiva`.
-3. Os nomes `exam_assets/catalog.json`, `exam_assets/native_quizzes.json`, `exam_assets/pages`, `static/study_plus.js` e `study_extension.py` são necessários. A pasta `exam_assets` deve conter as nove provas PDF originais.
-4. No Bash, use o **Python da virtualenv configurada em Web**:
+Mantenha a janela do programa aberta enquanto estuda. Para encerrar, pressione **Ctrl+C** nessa janela. O progresso permanece salvo e estará disponível quando você abrir o sistema novamente.
+
+No Linux ou macOS, execute `sh INICIAR_LINUX_MAC.sh`. No Linux, o pacote de criação de ambientes virtuais do Python pode precisar ser instalado pelo gerenciador do sistema.
+
+### Instalação manual
+
+No terminal, dentro da pasta do projeto:
 
 ```bash
-cd ~/EstudaObjetiva
-python -m pip install -r requirements.txt
-python -c "import app; print('Banco:', app.DB_PATH); print('Provas:', len(app.REAL_EXAMS))"
+python -m venv .venv
 ```
 
-**Resultado esperado:** `Provas: 11`. O banco permanece em `~/EstudaObjetiva/instance/estudos.db`, a menos que você configure `DATABASE_PATH`.
+Windows:
 
-5. Em **Web → WSGI configuration file**, mantenha a importação com o caminho correto:
+```bat
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python app.py
+```
+
+Linux/macOS:
+
+```bash
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python app.py
+```
+
+Abra **http://127.0.0.1:8000**. A aplicação usa Waitress como servidor WSGI e inicia sem modo de depuração.
+
+## O que está incluído
+
+- **313 questões escritas**, provenientes dos nove concursos presentes nos cadernos fornecidos.
+- **302 questões aptas ao treino** e **11 reservadas para análise editorial**, sem pontuar.
+- Questões de Português, Matemática, Conhecimentos gerais e Conhecimentos específicos.
+- Alternativas selecionáveis e botão **Responder**, com correção imediata no servidor.
+- Explicação do raciocínio, comentário sobre a alternativa marcada, análise das demais opções e dica de prova.
+- Textos de apoio completos nas questões que dependem deles. Tabelas, diagramas e ícones necessários foram transcritos em texto e identificados como adaptações de apresentação.
+- Filtros por matéria, concurso, assunto, palavra-chave, questões inéditas, erros e favoritas.
+- **Caderno de erros** que mostra questões cuja última tentativa foi incorreta.
+- **Revisão programada**: erros voltam em 1 dia; acertos usam intervalos de 3, 7, 14 e 30 dias, conforme o histórico.
+- **Simulados** com seleção de questões, cronômetro, gravação das escolhas, retomada e correção ao finalizar.
+- Painel com acertos, erros, aproveitamento, sequência de dias, meta diária e evolução por matéria e assunto.
+- **Ranking real e opcional**, com regras visíveis, sem participantes inventados.
+- Glossário com **452 conceitos pesquisáveis**, incluindo definições, exemplos, siglas e dicas.
+- Exportação do próprio progresso em JSON e backup completo do banco pelo terminal.
+- Interface para celular e computador, navegação por teclado, rótulos e mensagens acessíveis.
+
+## Primeiro uso sugerido
+
+1. Crie sua conta e defina uma meta diária que consiga cumprir.
+2. Em **Questões**, escolha uma matéria e use **Não respondidas** para conhecer seu nível inicial.
+3. Marque uma alternativa e confirme. Leia a explicação mesmo quando acertar por dúvida.
+4. Consulte as palavras do painel **Estude o conceito** ou pesquise diretamente no **Glossário**.
+5. Volte à **Revisão** para trabalhar seus erros. Favoritar uma questão facilita encontrá-la depois.
+6. Use **Simulados** para praticar o controle de tempo. A correção só aparece após finalizar.
+7. Veja o **Desempenho** para escolher os assuntos da próxima sessão. Os percentuais refletem suas respostas registradas, e não uma previsão de classificação em concurso.
+
+## Como os números são calculados
+
+| Indicador | Regra |
+|---|---|
+| Tentativas | Respostas efetivamente enviadas e registradas; clicar em uma opção sem confirmar não conta. |
+| Aproveitamento | Acertos divididos pelo total de tentativas pontuáveis, multiplicado por 100. |
+| Questões distintas | Quantidade de perguntas diferentes que a conta respondeu. |
+| Meta diária | Questões diferentes respondidas no dia, no fuso de São Paulo. Repetir a mesma no mesmo dia não aumenta a meta. |
+| Sequência de estudo | Dias consecutivos com respostas, considerando a atividade de hoje ou de ontem. |
+| Ranking | 10 pontos por acerto na **primeira tentativa** de cada questão. |
+| Repetições | Atualizam aprendizado, revisão e aproveitamento; não acrescentam pontos ao ranking. |
+| Erros | Na revisão, usa-se a última resposta de cada questão; no painel geral, contam-se todas as tentativas incorretas. |
+| Simulado | Aproveitamento = acertos / total de questões do simulado. Questões em branco também compõem esse total. |
+| Questões em revisão | Visíveis quando o filtro correspondente é ativado, com análise editorial; não recebem respostas pontuadas. |
+
+O ranking inclui apenas as contas que optarem por participar, com nome escolhido, pontos, percentual e quantidade de questões. Todas usam a mesma regra. Desempate: maior percentual de acertos iniciais, quantidade de questões distintas e ordem de cadastro. Ele compara usuários desta instalação, sem conexão com rankings de outras plataformas.
+
+## Banco de questões e qualidade do conteúdo
+
+| Matéria | Quantidade |
+|---|---:|
+| Português | 85 |
+| Matemática | 69 |
+| Conhecimentos gerais | 37 |
+| Conhecimentos específicos | 122 |
+| **Total** | **313** |
+
+Os cadernos fornecidos contêm recortes por matéria de nove concursos. O banco inclui as questões desses cadernos; não presume que correspondam à íntegra de todas as provas originais.
+
+O gabarito definitivo separado de Candiota foi associado às 27 questões de Candiota presentes no material. Nas demais, preservou-se a classificação como gabarito definitivo ou preliminar fornecida nos cadernos. Todas as 313 respostas foram comparadas programaticamente com as páginas de gabarito, sem divergências de letras.
+
+Os comentários são **explicações editoriais independentes**, não comentários oficiais da banca. A equivalência de letras não equivale a uma certificação externa de todas as explicações. As inconsistências relevantes identificadas estão descritas em cada questão e nos relatórios em `docs/`; elas não foram ocultadas alterando o gabarito.
+
+Os enunciados são texto pesquisável e selecionável. Não foram usadas fotografias de perguntas. Na conversão de figuras, a descrição textual procura preservar as informações necessárias; isso pode mudar a experiência visual em comparação com o original. A origem e a página acompanham cada questão.
+
+**Material adicional localizado:** prova de Técnico em Informática de Rio Negro/PR, aplicada em 09/03/2025, com 40 questões. Os links para prova e gabaritos estão em **Fontes e critérios**. Essa prova foi registrada como recurso externo para consulta e não foi somada às 313 questões transcritas.
+
+## Usar no celular
+
+A interface se adapta à largura da tela. Para acessar do celular, o servidor Python precisa estar acessível a ele. Quando hospedado no PythonAnywhere, basta abrir o endereço HTTPS da aplicação no navegador do celular.
+
+Para testar somente na sua rede doméstica, use a mesma rede Wi-Fi e configure `FOCO_HOST=0.0.0.0` antes de executar `python app.py`. Então abra no celular `http://IP_DO_COMPUTADOR:8000`. Esse modo requer configuração da rede/firewall e é destinado a uma rede confiável. O endereço `127.0.0.1` no celular aponta para o próprio celular, não para seu computador.
+
+O aplicativo funciona sem internet depois da instalação quando usado no próprio computador, pois o conteúdo e o servidor são locais. Os links externos de referência continuam exigindo internet. Não há funcionamento autônomo do app se o servidor Python estiver desligado.
+
+## Hospedar no PythonAnywhere
+
+1. Envie e extraia o projeto, por exemplo em `/home/SEU_USUARIO/foco_concursos`.
+2. Em um console Bash, crie o ambiente virtual e instale as dependências:
+
+```bash
+cd ~/foco_concursos
+python3.10 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Se sua conta oferecer outra versão compatível de Python, use a mesma versão na criação do ambiente e na configuração da aba **Web**.
+
+3. Na aba **Web**, crie uma aplicação **Manual configuration**, escolhendo a versão de Python correspondente. Configure o virtualenv como `/home/SEU_USUARIO/foco_concursos/.venv`.
+4. Gere uma chave local de sessão uma única vez, usando o script incluído:
+
+```bash
+.venv/bin/python scripts/create_secret.py
+```
+
+5. No arquivo WSGI da aba Web, use:
 
 ```python
+import os
 import sys
-PROJECT = '/home/SEU_USUARIO/EstudaObjetiva'
-if PROJECT not in sys.path:
-    sys.path.insert(0, PROJECT)
+from pathlib import Path
+
+project = Path('/home/SEU_USUARIO/foco_concursos')
+sys.path.insert(0, str(project))
+os.environ['FOCO_ENV'] = 'production'
+os.environ['SECRET_KEY'] = (project / 'instance' / '.session_secret').read_text().strip()
+
 from app import app as application
 ```
 
-6. Clique em **Web → Reload**. Para atualizar o PWA, abra o site, force a atualização (`Ctrl + F5`) e, se necessário, desregistre o service worker antigo em DevTools → Application → Service Workers.
+6. Configure o caminho estático `/static/` para `/home/SEU_USUARIO/foco_concursos/static/`, se desejar que o servidor do PythonAnywhere sirva esses arquivos diretamente.
+7. Clique em **Reload** e abra o site por **HTTPS**. Crie sua conta pelo navegador.
 
-### Atenção: deploy público e senha
+Não rode `python app.py` para manter o site do PythonAnywhere no ar: o arquivo WSGI é a entrada usada pela hospedagem. A execução com `app.py` é para uso local ou servidores que usam Waitress.
 
-Este aplicativo é de **uso individual**. Se o site for acessível pela internet, **ative autenticação** com a variável de ambiente `APP_PASSWORD_HASH`. Gere um hash com:
+Referência de configuração: [documentação oficial do PythonAnywhere para Flask](https://help.pythonanywhere.com/pages/Flask/).
+
+## Persistência e backup
+
+Nos comandos de manutenção abaixo, use o ambiente virtual do projeto. Para ativá-lo no Prompt de Comando do Windows, execute `.venv\Scripts\activate.bat`; no Linux/macOS, execute `source .venv/bin/activate`. Depois disso, o comando `python` usará as dependências instaladas para este projeto.
+
+O banco de usuários, respostas, favoritos e simulados fica em `instance/foco.sqlite3`. A chave de sessão fica em `instance/.session_secret`. Esses arquivos são criados na instalação, não vêm com contas de demonstração e não devem ser enviados para repositório público.
+
+Para fazer uma cópia consistente, inclusive com o sistema em uso:
 
 ```bash
-python -c "from werkzeug.security import generate_password_hash; print(generate_password_hash(input('Digite sua senha: ')))"
+python -m flask --app app backup backups/meu-backup.sqlite3
 ```
 
-Configure a variável `APP_PASSWORD_HASH` com o hash obtido **no ambiente do servidor**, nunca em arquivos versionados no GitHub. Também é recomendado definir `SECRET_KEY` com valor aleatório e `APP_COOKIE_SECURE=1` ao usar HTTPS. Configure a virtualenv do site na aba **Web** do PythonAnywhere.
+O comando usa a API de backup do SQLite e não sobrescreve um arquivo existente. Para restaurar: pare o servidor, preserve o banco atual, coloque a cópia desejada no caminho configurado para o banco e reinicie. A chave de sessão pode ser preservada separadamente; se for trocada, as contas permanecem, mas os usuários precisarão entrar de novo.
 
-### Banco e compatibilidade
+A exportação em **Preferências → Exportar meu progresso** gera um arquivo legível com o histórico da conta. Ela serve para consulta e portabilidade dos dados; esta versão não possui importação automática desse arquivo de progresso. Para restaurar toda a instalação, utilize o backup SQLite.
 
-- As tabelas novas (`question_notes`, `lesson_progress`, `library_files`) são criadas automaticamente em `init_db()`.
-- Os tópicos antigos são preservados via `INSERT OR IGNORE`; notas, progresso, simulados e tentativas continuam no banco preexistente.
-- **Nunca** envie um `estudos.db` vazio sobre o banco de produção e não remova a pasta `instance`.
-- Uma instalação limpa cria automaticamente as tabelas e cadastra os 181 tópicos do edital.
+Para redefinir a senha de uma conta pela administração local:
 
-## Estrutura principal
+```bash
+python -m flask --app app reset-password NOME_DE_USUARIO
+```
+
+A nova senha é solicitada sem ser exibida na tela. Não existe recuperação por e-mail nesta versão.
+
+## Acrescentar questões
+
+Os arquivos `data/questions_*.json` contêm o banco de questões com identificador estável, alternativas, gabarito, fonte e explicações. O arquivo `docs/formato_conteudo.md` descreve o formato. Não troque o significado de um identificador já usado, pois o histórico se liga a ele.
+
+Com o servidor parado, importe um conjunto já transcrito e revisado:
+
+```bash
+python scripts/import_questions.py /caminho/novas_questoes.json --name novo_concurso
+```
+
+O importador valida o esquema, duplicidade de identificadores e coerência básica de alternativas e gabarito. Ele **não avalia a verdade do conteúdo** nem transcreve PDFs automaticamente. Para atualizar um conjunto existente, acrescente `--replace`; o arquivo anterior será preservado em `backups/`.
+
+Reinicie o servidor depois de editar ou importar conteúdo. Questões removidas do catálogo são arquivadas no banco para manter rastreabilidade; tentativas antigas continuam no export, e os indicadores pontuados consideram apenas as questões atualmente ativas.
+
+Os arquivos `data/glossary_*.json` permitem ampliar o glossário. A busca ignora acentos e considera termos, definições e sinônimos cadastrados.
+
+## Estrutura
 
 ```text
-EstudaObjetiva/
-  app.py                 # Backend e rotas anteriores
-  study_extension.py     # Notas de questões, aulas, biblioteca e métricas
-  seed.json              # 181 assuntos
-  requirements.txt
-  templates/
-  static/
-    app.js               # Painel, tópicos, revisões, agenda livre
-    real_exams.js        # Resolução e correção das provas
-    study_plus.js        # Planos de aula e legislação
-    style.css, sw.js, manifest.webmanifest, icons/
-  exam_assets/
-    catalog.json         # 9 provas com gabaritos quando fornecidos
-    native_quizzes.json  # 2 simulados inéditos com comentários
-    *.pdf                # cadernos originais e gabaritos
-    pages/<prova>/*.webp # páginas ilustradas para consulta no próprio app
-  study_library/
-    lesson_plans.json
-    Edital_Novo_Cabrais_2026.pdf
-    Resumo_Legislacao_Concurso.pdf
-  instance/              # criado no primeiro uso, NÃO ENVIAR AO GITHUB
-  tests/
+app.py                    Entrada para execução local e Flask CLI
+wsgi.py                   Entrada WSGI
+foco/                     API, autenticação, conteúdo e banco
+templates/index.html      Estrutura da interface
+static/css/style.css      Estilos responsivos
+static/js/app.js           Navegação e interações
+data/                     Questões, comentários, glossário e referências
+scripts/                  Instalação e manutenção
+tests/                    Testes de comportamento e integridade
+docs/                     Relatórios e detalhes de uso
+instance/                 Dados locais, criados ao iniciar
 ```
 
-## Testes
+## Validação e limites operacionais
 
-Após instalar as dependências:
+O projeto inclui testes de correção, tentativas repetidas, concorrência na primeira resposta, autenticação, CSRF, separação entre contas, ranking, revisão, exportação, simulados, expiração e integridade do banco de questões.
+
+A base do projeto passou nos 16 testes automatizados e nos fluxos principais em navegador Chromium. Na atualização 1.1, foram verificados **87 cenários de layout, com 227 verificações sem falhas**, em larguras de **320 a 1.920 pixels**. Os testes cobriram as nove telas, janelas de consulta e cadastro, correção e simulados. A apresentação brasileira foi conferida com o navegador configurado em inglês e outro fuso. O relatório completo está em `docs/validacao.md`.
+
+Para executá-los:
 
 ```bash
-python -m unittest discover -s tests -v
+python -m pip install -r requirements-dev.txt
+python -m pytest
 ```
 
-A correção automática das provas antigas depende dos gabaritos fornecidos no arquivo original do usuário, incluindo versões preliminares. É possível haver anulações ou alterações posteriores; revise as informações antes de usar como decisão oficial.
+As senhas são armazenadas com hash scrypt. A sessão usa cookie HttpOnly e SameSite; em produção, também Secure. Mutações exigem token CSRF, as consultas usam parâmetros e os textos são escapados na interface. O cliente não recebe a resposta correta no carregamento de uma questão de treino inédita. O login tem limitação de tentativas por origem de conexão.
 
-## Limitações intencionais
+O banco SQLite atende ao uso pessoal e a grupos pequenos sem configurar um servidor de banco separado. Uma operação pública de grande porte requer medir carga real, planejar banco apropriado, monitoramento, backups externos e administração de usuários. Não foi realizado teste de carga para milhares de acessos nem publicação em uma conta de hospedagem nesta entrega.
 
-- **Não** fornece a prova sigilosa de 10/01/2027: os simulados do aplicativo são autorais.
-- **Não** inventa comentário detalhado de questões antigas sem fonte de explicação verificada.
-- Bibliotecas e sites externos podem mudar; consultar legislação atualizada nas fontes oficiais é responsabilidade do estudante.
-- Não inclui trabalho em tempo real, sincronização entre bancos independentes, push ou exercícios gerados automaticamente por IA.
+Referências técnicas: [Flask: banco de dados](https://flask.palletsprojects.com/en/stable/tutorial/database/), [fábrica de aplicações](https://flask.palletsprojects.com/en/stable/patterns/appfactories/), [testes](https://flask.palletsprojects.com/en/stable/testing/) e [segurança](https://flask.palletsprojects.com/en/stable/web-security/).
