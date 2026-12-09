@@ -2,11 +2,27 @@
 
 Sistema de estudo em **Python, Flask, SQLite, HTML, CSS e JavaScript**, com questões transcritas dos cadernos enviados da banca Objetiva. Não exige assinatura, chave de API, serviço de IA, Node.js ou etapa de compilação para funcionar.
 
-## Versão 1.1 — azul, responsiva e no padrão brasileiro
+## Versão 1.2 — aplicativo instalável, azul e responsivo
 
 A interface usa azul-marinho na estrutura, azul nas ações e fundos azuis claros. Questões, revisão, simulados, resultados, ranking, glossário, fontes, preferências e janelas de cadastro/consulta se adaptam à largura disponível. No celular, o ranking se transforma em cartões, os campos têm fontes maiores e os controles oferecem espaço para toque.
 
 Datas completas aparecem em **dd/mm/aaaa**, horários no formato de **24 horas**, com fuso **America/Sao_Paulo**, e números no padrão brasileiro, como **1.234,56** e **87,5%**. Essa apresentação independe do idioma configurado no navegador. Os formatos estruturados da API e dos arquivos de exportação continuam próprios para processamento por software.
+
+### Instalar no celular ou computador
+
+O Foco Concurso agora é um **PWA**: pode ser instalado pelo navegador e aberto pelo seu próprio ícone. A instalação é opcional. Use **Instalar aplicativo** no menu ou no convite da página.
+
+- **Android:** toque em **Instalar aplicativo** e confirme a opção oferecida pelo navegador. Se o botão abrir instruções, siga o menu do navegador para instalar ou adicionar à tela inicial.
+- **iPhone/iPad:** abra o endereço no Safari, toque em **Compartilhar → Adicionar à Tela de Início → Adicionar**. Quando houver a opção **Abrir como App da Web**, mantenha-a ativada.
+- **Computador:** use o botão do sistema ou a opção de instalação disponível no navegador.
+
+Quando há confirmação ou uma lembrança de instalação anterior, a página oferece **Abrir aplicativo**. A abertura usa o recurso disponível no navegador ou tenta trazer à frente uma janela do app que já esteja aberta. Quando o sistema do aparelho não permite essa ação, aparecem instruções para abrir pelo ícone. Uma lembrança de instalação pode ser corrigida pela opção **Não está mais instalado**. Dentro do aplicativo, os convites de instalação ficam ocultos.
+
+**Para instalar no celular, acesse o endereço HTTPS do site.** O endereço HTTP do computador na rede local pode servir para testar a página, mas normalmente não permite a instalação completa. No computador de desenvolvimento, `localhost`/`127.0.0.1` são exceções aceitas pelos navegadores compatíveis.
+
+Os estudos e o histórico continuam ligados à sua conta no servidor. No primeiro acesso pelo ícone, especialmente no iPhone, pode ser necessário entrar na conta novamente. Sem conexão com o servidor, o app mostra uma página com orientação para reconectar; esta versão não envia nem guarda respostas para sincronização posterior. Atualizações do aplicativo não recarregam um simulado automaticamente.
+
+Detalhes de instalação, abertura, publicação e funcionamento estão em `docs/pwa.md`.
 
 ### Atualizar uma instalação anterior
 
@@ -64,6 +80,7 @@ Abra **http://127.0.0.1:8000**. A aplicação usa Waitress como servidor WSGI e 
 - Glossário com **452 conceitos pesquisáveis**, incluindo definições, exemplos, siglas e dicas.
 - Exportação do próprio progresso em JSON e backup completo do banco pelo terminal.
 - Interface para celular e computador, navegação por teclado, rótulos e mensagens acessíveis.
+- Aplicativo PWA instalável, convite opcional, orientação para iPhone e atalho para abrir uma instalação existente conforme os recursos do navegador.
 
 ## Primeiro uso sugerido
 
@@ -118,7 +135,7 @@ A interface se adapta à largura da tela. Para acessar do celular, o servidor Py
 
 Para testar somente na sua rede doméstica, use a mesma rede Wi-Fi e configure `FOCO_HOST=0.0.0.0` antes de executar `python app.py`. Então abra no celular `http://IP_DO_COMPUTADOR:8000`. Esse modo requer configuração da rede/firewall e é destinado a uma rede confiável. O endereço `127.0.0.1` no celular aponta para o próprio celular, não para seu computador.
 
-O aplicativo funciona sem internet depois da instalação quando usado no próprio computador, pois o conteúdo e o servidor são locais. Os links externos de referência continuam exigindo internet. Não há funcionamento autônomo do app se o servidor Python estiver desligado.
+A execução local funciona sem internet depois de instalar as dependências quando usada no próprio computador, pois o conteúdo e o servidor são locais. Os links externos de referência continuam exigindo internet. Não há funcionamento autônomo do app se o servidor Python estiver desligado.
 
 ## Hospedar no PythonAnywhere
 
@@ -155,7 +172,7 @@ os.environ['SECRET_KEY'] = (project / 'instance' / '.session_secret').read_text(
 from app import app as application
 ```
 
-6. Configure o caminho estático `/static/` para `/home/SEU_USUARIO/foco_concursos/static/`, se desejar que o servidor do PythonAnywhere sirva esses arquivos diretamente.
+6. Configure o caminho estático `/static/` para `/home/SEU_USUARIO/foco_concursos/static/`, se desejar que o servidor do PythonAnywhere sirva esses arquivos diretamente. As rotas `/manifest.webmanifest` e `/service-worker.js` devem continuar atendidas pelo Flask; não mapeie `/` inteiro para a pasta estática.
 7. Clique em **Reload** e abra o site por **HTTPS**. Crie sua conta pelo navegador.
 
 Não rode `python app.py` para manter o site do PythonAnywhere no ar: o arquivo WSGI é a entrada usada pela hospedagem. A execução com `app.py` é para uso local ou servidores que usam Waitress.
@@ -222,7 +239,9 @@ instance/                 Dados locais, criados ao iniciar
 
 O projeto inclui testes de correção, tentativas repetidas, concorrência na primeira resposta, autenticação, CSRF, separação entre contas, ranking, revisão, exportação, simulados, expiração e integridade do banco de questões.
 
-A base do projeto passou nos 16 testes automatizados e nos fluxos principais em navegador Chromium. Na atualização 1.1, foram verificados **87 cenários de layout, com 227 verificações sem falhas**, em larguras de **320 a 1.920 pixels**. Os testes cobriram as nove telas, janelas de consulta e cadastro, correção e simulados. A apresentação brasileira foi conferida com o navegador configurado em inglês e outro fuso. O relatório completo está em `docs/validacao.md`.
+Na versão 1.2, a suíte completa passou em **19 testes de backend**. A integração do PWA teve **81 verificações**, incluindo **42 cenários de layout**, e o ciclo de atualização passou em outras cinco verificações. O Chromium reconheceu o manifesto sem erros de instalabilidade. Foram conferidos cancelamento, instruções para iPhone, identificação de instalação, preservação do simulado, cache público, reconexão e tratamento da recusa de abertura pelo navegador. A instalação física em Android/iPhone depende da publicação em HTTPS e deve ser conferida nos aparelhos utilizados.
+
+Na atualização 1.1, também foram verificados **87 cenários de layout, com 227 verificações sem falhas**, em larguras de **320 a 1.920 pixels**. A apresentação brasileira foi conferida com o navegador configurado em inglês e outro fuso. O relatório completo está em `docs/validacao.md`.
 
 Para executá-los:
 

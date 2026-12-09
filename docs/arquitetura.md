@@ -6,6 +6,14 @@ O navegador carrega uma estrutura HTML e arquivos CSS e JavaScript locais. O Jav
 
 O projeto usa uma fábrica `create_app`, que permite instanciar um banco temporário para testes sem tocar nas contas de uma instalação. Conexões SQLite são abertas por contexto de requisição e fechadas ao final; WAL e `busy_timeout` dão suporte ao uso concorrente moderado.
 
+## Aplicativo instalável
+
+O manifesto é servido por `/manifest.webmanifest`, com identidade estável `/` e referência ao domínio da própria instalação. O script independente `static/js/pwa.js` cuida dos convites, das instruções e dos recursos de instalação disponíveis no navegador; o estudo continua funcionando quando esses recursos não estão disponíveis.
+
+O service worker é servido em `/service-worker.js`, com escopo raiz. Seu cache contém somente a lista explícita de recursos estáticos públicos e uma página de orientação offline. As navegações consultam a rede, e respostas da API, documentos da aplicação, sessões e operações de escrita não entram nesse cache. Uma nova versão aguarda as janelas anteriores fecharem, sem recarregar questões ou simulados automaticamente.
+
+Instalação confirmada por recurso do navegador e lembrança em armazenamento local são estados distintos. Para abrir, usa-se a API disponível ou tenta-se focar uma janela que confirmou estar em modo independente. Se o navegador recusar, a interface orienta o usuário a abrir pelo ícone. O detalhamento operacional está em `pwa.md`.
+
 ## Estado persistente
 
 | Tabela | Finalidade |

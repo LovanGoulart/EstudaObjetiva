@@ -1,11 +1,12 @@
 """Application factory: instâncias isoladas para execução e testes."""
+import json
 import os
 import secrets
 import sqlite3
 from pathlib import Path
 
 import click
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 
 from .content import load_content
@@ -55,13 +56,35 @@ def create_app(test_config=None):
     def index():
         return render_template('index.html')
 
+    @app.get('/manifest.webmanifest')
+    def web_manifest():
+        """Identidade estável do aplicativo, no domínio desta instalação."""
+        manifest = json.loads((ROOT/'static'/'manifest.webmanifest').read_text(encoding='utf-8'))
+        manifest['related_applications'] = [{
+            'platform': 'webapp',
+            'url': request.url_root + 'manifest.webmanifest',
+            'id': request.url_root,
+        }]
+        response = jsonify(manifest)
+        response.headers['Content-Type'] = 'application/manifest+json; charset=utf-8'
+        response.headers['Cache-Control'] = 'no-cache'
+        return response
+
+    @app.get('/service-worker.js')
+    def service_worker():
+        """O endereço raiz permite controlar a aplicação inteira."""
+        response = send_from_directory(ROOT/'static', 'service-worker.js', mimetype='application/javascript')
+        response.headers['Cache-Control'] = 'no-cache'
+        response.headers['Service-Worker-Allowed'] = '/'
+        return response
+
     @app.after_request
     def security_headers(response):
         response.headers['X-Content-Type-Options']='nosniff'
         response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
         response.headers['X-Frame-Options']='SAMEORIGIN'
         response.headers['Permissions-Policy']='camera=(), microphone=(), geolocation=()'
-        response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+        response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
         if request.path.startswith('/api/'):
             response.headers['Cache-Control']='no-store'
         return response

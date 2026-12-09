@@ -56,6 +56,27 @@ A atualização foi verificada em Chromium com idioma do navegador `en-US` e fus
 
 Essas verificações usam dimensões simuladas no navegador; não representam testes físicos em todos os modelos de celular ou em todos os navegadores. A atualização preserva o esquema do banco e os identificadores das questões.
 
+## Atualização 1.2: aplicativo PWA
+
+Suíte completa de backend: **19 testes aprovados**, incluindo os 16 existentes e três novos testes para manifesto, ícones PNG, rotas, escopo e cabeçalhos do aplicativo instalável.
+
+A integração em Chromium teve **81 verificações aprovadas**, com **42 cenários de layout**, sem erros de JavaScript ou erros inesperados de console. Os testes incluíram:
+
+- Registro e ativação reais do service worker no endereço raiz. A ferramenta de inspeção do Chromium reconheceu o manifesto e retornou uma lista vazia de erros de instalabilidade.
+- Convite opcional, cancelamento, preferência lembrada após recarregar, uso único do evento de instalação e correção da lembrança após desinstalação.
+- Instruções para iPhone, modo independente, identificação do próprio aplicativo e recusa de tratar outro aplicativo como Foco Concurso. Eventos e capacidades específicos de plataformas foram simulados quando não estavam disponíveis no navegador de teste.
+- Chamada de instalação/abertura somente no clique do usuário; cancelamento sem registrar instalação; funcionamento mesmo com armazenamento de preferências bloqueado.
+- Nove telas com convite PWA em 320, 390, 768 e 1.440 pixels, além de janelas de orientação, simulado, página offline e paisagem com áreas laterais reservadas para recortes de tela.
+- Pergunta e alternativa do simulado preservadas durante o uso do convite de aplicativo.
+- Cache real com dez recursos estáticos públicos; nenhuma resposta da API ou documento da conta armazenado pelo service worker.
+- Desconexão real no contexto do navegador: página de orientação exibida, seguida de retorno normal à conta após reconectar.
+
+Uma investigação focalizada confirmou que o worker identifica a janela em modo independente e tenta dar foco. Neste ambiente, o navegador recusou `WindowClient.focus()` com `InvalidAccessError`. A interface apresentou as instruções alternativas, sem criar outra aba e sem alterar a questão ou a alternativa selecionada. Esse caso valida o tratamento da recusa; não comprova abertura direta em um aparelho físico.
+
+O ciclo de atualização passou em **cinco verificações adicionais**, usando uma cópia temporária do projeto: a nova versão aguardou a conclusão da sessão, o aviso apareceu, não houve troca de controlador ou recarga durante o estudo, a alternativa foi preservada e o novo cache foi ativado após fechar e reabrir as janelas.
+
+A instalação nativa e a transferência de abertura em Android, iPhone ou computador não foram executadas em aparelhos físicos. As orientações de conferência após publicar em HTTPS estão em `pwa.md`.
+
 ## Escopo da validação
 
 Os testes usam contas e bancos temporários, excluídos do pacote de entrega. Não houve publicação na conta de hospedagem do usuário, teste nativo em Windows, certificação formal de acessibilidade ou teste de carga para milhares de pessoas. O iniciador do Windows e o roteiro de PythonAnywhere foram preparados com o projeto; o funcionamento real na hospedagem depende da configuração e dos recursos da conta utilizada.
