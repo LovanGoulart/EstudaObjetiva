@@ -1,20 +1,20 @@
-/* Leitura confortável: tamanhos relativos respeitam a preferência do navegador. */
+/* Ajuste discreto de leitura: a fonte do conteúdo muda, a estrutura permanece estável. */
 :root{
   font-size:100%;
   --muted:#52647d;
-  --reading-text:1.25rem;
-  --reading-body:1.125rem;
-  --reading-control:1rem;
-  --reading-small:.9375rem;
+  --reading-text:1.0625rem;
+  --reading-body:.9375rem;
+  --reading-control:.875rem;
+  --reading-small:.8125rem;
 }
-:root[data-reading-size="large"]{font-size:112.5%}
-:root[data-reading-size="extra-large"]{font-size:125%}
-:root body{font-size:var(--reading-body);line-height:1.7}
-:root h1,:root .page-heading h1{font-size:clamp(1.85rem,2vw + 1rem,2.3rem);line-height:1.3;letter-spacing:-.025em}
-:root h2,:root .section-heading h2,:root .empty-state h2{font-size:1.45rem;line-height:1.4;letter-spacing:-.02em}
-:root h3,:root .question-sidebar h3,:root .study-step h3{font-size:1.125rem;line-height:1.5}
-:root p{line-height:1.7}
-:root .page-heading p{font-size:var(--reading-body);line-height:1.7;max-width:70ch}
+:root[data-reading-size="large"]{--reading-text:1.125rem;--reading-body:1rem}
+:root[data-reading-size="extra-large"]{--reading-text:1.1875rem;--reading-body:1.0625rem}
+:root body{font-size:var(--reading-body);line-height:1.65}
+:root h1,:root .page-heading h1{font-size:clamp(1.5625rem,2vw + 1rem,2rem);line-height:1.3;letter-spacing:-.025em}
+:root h2,:root .section-heading h2,:root .empty-state h2{font-size:1.25rem;line-height:1.4;letter-spacing:-.02em}
+:root h3,:root .question-sidebar h3,:root .study-step h3{font-size:1rem;line-height:1.5}
+:root p{line-height:1.65}
+:root .page-heading p{font-size:var(--reading-body);line-height:1.65;max-width:70ch}
 
 /* Informações auxiliares continuam legíveis em todos os níveis. */
 :root :is(.small,.eyebrow,.tiny-tag,.workspace-label,.sidebar-version,.breadcrumb,
@@ -34,14 +34,14 @@
 :root .sidebar-version{color:#b0bfd3}
 :root .workspace-label{color:#c0cee0}
 :root .sidebar-note p{font-size:var(--reading-control);line-height:1.7}
-:root .brand{font-size:2rem;line-height:1.1}
+:root .brand{font-size:1.75rem;line-height:1.1}
 :root .brand-secondary{font-size:var(--reading-small);letter-spacing:.12em}
 :root .nav-item,:root .sidebar-settings{font-size:var(--reading-control);line-height:1.45;min-height:44px}
 :root .nav-item span{min-width:0;overflow-wrap:anywhere}
-:root .nav-item .nav-count{font-size:.875rem;line-height:1.5;flex:none;white-space:nowrap;overflow-wrap:normal}
+:root .nav-item .nav-count{font-size:.75rem;line-height:1.5;flex:none;white-space:nowrap;overflow-wrap:normal}
 :root .sidebar{padding-bottom:max(1.25rem,env(safe-area-inset-bottom))}
 
-/* A largura acompanha as letras; a área segura lateral permanece no body (PWA). */
+/* Os níveis A−/A+ não mudam a largura lateral nem a margem do conteúdo. */
 @media(min-width:801px){
   :root{--reading-sidebar-width:14.9375rem}
   :root .sidebar{width:var(--reading-sidebar-width)}
@@ -51,7 +51,7 @@
   :root{--reading-sidebar-width:13.4375rem}
 }
 
-/* Botões e campos crescem junto com o texto. */
+/* Navegação e botões mantêm tamanho fixo; campos usam 16px no padrão do navegador. */
 :root :is(.btn,.btn-small,.hero-actions .btn,.filter-row .btn,
  .question-controls-left>.btn,.question-controls-right .btn,.list-row .btn,
  .profile-actions .btn,.dialog-actions .btn,.auth-form .btn,.pwa-dialog .btn,
@@ -60,27 +60,27 @@
  .term-tag,.timer-pill,.palette-btn,.password-toggle){
   font-size:var(--reading-control);line-height:1.45;min-height:44px;
 }
-:root .btn{padding:.65rem 1rem;white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:center}
-:root .btn-small{padding:.6rem .85rem}
+:root .btn{padding:.55rem .9rem;white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:center}
+:root .btn-small{padding:.5rem .75rem}
 :root .btn-ghost{padding-left:0;padding-right:0}
 :root .icon-button{width:2.75rem;height:2.75rem;min-width:44px;min-height:44px}
 :root .field label,:root .field-label,:root .filter-grid label{font-size:var(--reading-control);line-height:1.5}
-:root :is(.input,.field input,.field select,.field textarea,.filter-grid .field select){font-size:var(--reading-control);line-height:1.5;min-height:3rem;padding:.65rem .75rem;max-width:100%}
+:root :is(.input,.field input,.field select,.field textarea,.filter-grid .field select){font-size:1rem;line-height:1.5;min-height:2.75rem;padding:.55rem .7rem;max-width:100%}
 :root .checkbox-label{font-size:var(--reading-control);line-height:1.65}
 :root .checkbox-label input{width:1.15rem;height:1.15rem;min-height:0;margin-top:.25rem}
 :root .password-wrap input{padding-right:5.6rem}
 :root .password-toggle{top:2px;right:3px;min-width:4.8rem;height:calc(100% - 4px);padding:.25rem .45rem}
-:root .tab-button{padding:.65rem .85rem;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+:root .tab-button{padding:.55rem .75rem;white-space:normal;max-width:100%;overflow-wrap:anywhere}
 :root .term-tag{padding:.5rem .65rem}
-:root .step-icon{font-size:var(--reading-control);width:2.1rem;height:2.1rem}
+:root .step-icon{font-size:var(--reading-control);width:2rem;height:2rem}
 
 /* Cabeçalho sem altura rígida: nomes e cronômetro podem quebrar linha. */
-:root .topbar{height:auto;min-height:5rem;padding-top:.65rem;padding-bottom:.65rem;align-items:center;flex-wrap:wrap}
+:root .topbar{height:auto;min-height:4.5rem;padding-top:.5rem;padding-bottom:.5rem;align-items:center;flex-wrap:wrap}
 :root .topbar-left,:root .topbar-actions{min-width:0}
 :root .topbar-actions{flex-wrap:wrap;gap:.65rem}
-:root .account-button{min-width:0;max-width:100%;padding:.55rem .7rem}
+:root .account-button{min-width:0;max-width:100%;padding:.45rem .65rem}
 :root .account-name{max-width:13ch;white-space:normal;text-overflow:clip;overflow:visible;overflow-wrap:anywhere;min-width:0}
-:root .avatar{font-size:.875rem;min-width:2rem;width:2rem;height:2rem;letter-spacing:0}
+:root .avatar{font-size:.75rem;min-width:1.875rem;width:1.875rem;height:1.875rem;letter-spacing:0}
 :root .live-sim{font-size:var(--reading-small);line-height:1.4;padding:.55rem .7rem;min-height:44px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
 
 /* Questões, textos de apoio, alternativas e explicações têm a mesma escala. */
@@ -88,30 +88,30 @@
 :root .feedback-body,:root .explanation-item,:root .tip-box,
 :root .glossary-card .definition,:root .example-box,
 :root .result-review .result-review-body{
-  font-size:var(--reading-text);line-height:1.8;letter-spacing:0;
+  font-size:var(--reading-text);line-height:1.75;letter-spacing:0;
 }
-:root .question-statement{margin:1.5rem 0;max-width:72ch}
-:root .context-content{max-height:none;overflow:visible;padding:1.25rem;max-width:74ch}
-:root .context-box summary{font-size:var(--reading-control);line-height:1.6;padding:.85rem 1rem}
-:root .context-intro{padding:.5rem 1.25rem 1rem}
-:root .alternatives{gap:.8rem}
-:root .alternative{gap:.8rem;padding:1rem;align-items:flex-start;flex-wrap:wrap}
-:root .alternative .letter{font-size:var(--reading-control);width:2.2rem;height:2.2rem;min-width:2.2rem;line-height:1;margin-top:.2rem}
+:root .question-statement{margin:1.2rem 0;max-width:72ch}
+:root .context-content{max-height:none;overflow:visible;padding:1.1rem;max-width:74ch}
+:root .context-box summary{font-size:var(--reading-control);line-height:1.6;padding:.7rem .9rem}
+:root .context-intro{padding:.4rem 1.1rem .9rem}
+:root .alternatives{gap:.65rem}
+:root .alternative{gap:.75rem;padding:.8rem .9rem;align-items:flex-start;flex-wrap:wrap}
+:root .alternative .letter{font-size:var(--reading-control);width:2rem;height:2rem;min-width:2rem;line-height:1;margin-top:.1rem}
 :root .alternative .option-text{flex:1 1 0;min-width:0;padding-top:0;max-width:72ch}
-:root .alternative .answer-marker{flex-basis:100%;padding-left:3rem;padding-top:0}
-:root .feedback-header{padding:1rem;align-items:flex-start}
+:root .alternative .answer-marker{flex-basis:100%;padding-left:2.75rem;padding-top:0}
+:root .feedback-header{padding:.9rem 1rem;align-items:flex-start}
 :root .feedback-header strong{font-size:var(--reading-body);line-height:1.5}
-:root .feedback-body{padding:1.25rem}
+:root .feedback-body{padding:1.1rem}
 :root .feedback-body>p,:root .explanation-item,:root .example-box,:root .tip-box{max-width:74ch}
 :root .feedback-body h4,:root .explanation-selected strong,:root .tip-box strong{letter-spacing:.025em}
 :root .explanation-item{margin-top:1rem}
-:root .explanation-selected{padding:1rem;margin:1.25rem 0}
-:root .tip-box{padding:1rem}
+:root .explanation-selected{padding:.9rem;margin:1rem 0}
+:root .tip-box{padding:.9rem}
 :root .question-sidebar p{font-size:var(--reading-body);line-height:1.75}
-:root .question-source{padding-top:1rem;margin-top:1.5rem}
+:root .question-source{padding-top:.85rem;margin-top:1.25rem}
 :root .question-toolbar{flex-wrap:wrap;gap:.8rem}
 :root .question-tags{gap:.45rem}
-:root .badge{padding:.35rem .55rem;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+:root .badge{padding:.25rem .45rem;white-space:normal;overflow-wrap:anywhere;max-width:100%}
 :root .question-controls{gap:1rem}
 :root .question-controls-left,:root .question-controls-right{min-width:0;max-width:100%;gap:.65rem}
 :root .question-controls .hint{max-width:24ch}
@@ -120,40 +120,40 @@
 :root .save-status{margin:1rem 0}
 
 /* Painéis e glossário deixam de usar legendas reduzidas. */
-:root .hero{padding:1.75rem 2rem;gap:1.5rem}
-:root .hero h2{font-size:1.85rem;line-height:1.35;max-width:30ch}
+:root .hero{padding:1.6rem 1.85rem;gap:1.25rem}
+:root .hero h2{font-size:1.625rem;line-height:1.35;max-width:30ch}
 :root .hero p{font-size:var(--reading-body);line-height:1.75;max-width:60ch;color:#d6e0ef}
 :root .hero .eyebrow{font-size:var(--reading-small);line-height:1.6;color:#c2d4ec}
 :root .hero-link{line-height:1.6;color:#e0e9f5}
 :root .hero-actions{gap:1rem}
-:root .goal-ring{width:clamp(7.5rem,20vw,10rem);height:auto;max-width:100%;aspect-ratio:1}
-:root .ring-caption strong{font-size:2.5rem;line-height:1.15;letter-spacing:-.03em}
-:root .ring-caption strong span{font-size:1rem!important}
+:root .goal-ring{width:clamp(7rem,20vw,8.5rem);height:auto;max-width:100%;aspect-ratio:1}
+:root .ring-caption strong{font-size:2rem;line-height:1.15;letter-spacing:-.03em}
+:root .ring-caption strong span{font-size:.875rem!important}
 :root .ring-caption small{font-size:var(--reading-small);line-height:1.35;color:#c2d4ec;max-width:9ch;text-align:center;margin-top:.5rem}
-:root .stat-card{padding:1.25rem}
+:root .stat-card{padding:1.1rem}
 :root .stat-top{align-items:flex-start}
-:root .stat-value{font-size:2rem;line-height:1.3;letter-spacing:-.03em;overflow-wrap:anywhere}
+:root .stat-value{font-size:1.75rem;line-height:1.3;letter-spacing:-.03em;overflow-wrap:anywhere}
 :root .section-heading{align-items:flex-start;flex-wrap:wrap}
 :root .section-heading p,:root .study-step p,:root .empty-state p{font-size:var(--reading-body);line-height:1.75}
 :root .section-heading .text-link{white-space:normal;max-width:100%;text-align:left}
-:root .subject-card{padding:1.2rem;min-height:10rem}
+:root .subject-card{padding:1.1rem;min-height:9rem}
 :root .subject-card strong{font-size:var(--reading-body);line-height:1.5;max-width:100%}
 :root .subject-arrow{top:1rem;right:1rem}
 :root .study-step{gap:.8rem}
-:root .recent-item{font-size:var(--reading-control);align-items:flex-start;gap:.75rem;padding:1rem 0}
+:root .recent-item{font-size:var(--reading-control);align-items:flex-start;gap:.75rem;padding:.8rem 0}
 :root .recent-item button{font-size:var(--reading-control);line-height:1.6;min-width:0;overflow-wrap:anywhere}
 :root .result-dot{font-size:var(--reading-control);width:1.85rem;height:1.85rem}
 :root .list-row-text strong{font-size:var(--reading-control);line-height:1.6}
 :root .list-row-text small{line-height:1.7}
-:root .glossary-card{padding:1.4rem}
-:root .glossary-card h3{font-size:1.4rem;line-height:1.5}
+:root .glossary-card{padding:1.25rem}
+:root .glossary-card h3{font-size:1.3125rem;line-height:1.5}
 :root .glossary-tip{font-size:var(--reading-body);line-height:1.75}
-:root .example-box{padding:1rem}
+:root .example-box{padding:.9rem}
 :root .example-box b{letter-spacing:.035em}
 :root .reference-list{line-height:1.8;overflow-wrap:anywhere}
 :root .reference-list a{display:block;margin:.5rem 0;overflow-wrap:anywhere}
 :root .source-card p,:root .source-extra a,:root .setup-list{font-size:var(--reading-body);line-height:1.8}
-:root .source-card h3{font-size:1.35rem;line-height:1.5}
+:root .source-card h3{font-size:1.25rem;line-height:1.5}
 :root .source-card dl{grid-template-columns:minmax(5rem,auto) minmax(0,1fr);gap:.5rem .75rem}
 :root .notice,:root .notice p{font-size:var(--reading-control);line-height:1.75}
 :root .notice{flex-wrap:wrap;gap:.8rem;padding:1rem}
@@ -174,21 +174,21 @@
 :root .ranking-table th{letter-spacing:.015em}
 :root .rank-number{font-size:var(--reading-control);min-width:2.3rem;min-height:2.3rem;line-height:1.4}
 :root .ranking-table td:before{font-size:var(--reading-small);line-height:1.5;overflow-wrap:anywhere}
-:root .ranking-rule{padding:1.25rem;line-height:1.8}
-:root .result-hero h2{font-size:1.85rem;line-height:1.4}
+:root .ranking-rule{padding:1rem;line-height:1.75}
+:root .result-hero h2{font-size:1.625rem;line-height:1.4}
 :root .result-hero p{font-size:var(--reading-body);line-height:1.7}
-:root .result-score{font-size:3.3rem;line-height:1.25;letter-spacing:-.025em;overflow-wrap:anywhere}
+:root .result-score{font-size:3rem;line-height:1.25;letter-spacing:-.025em;overflow-wrap:anywhere}
 :root .result-grid{max-width:32rem;gap:1rem}
-:root .result-grid strong{font-size:1.7rem;line-height:1.5}
+:root .result-grid strong{font-size:1.5rem;line-height:1.5}
 :root .result-grid small{line-height:1.5;overflow-wrap:anywhere}
 :root .result-review summary{font-size:var(--reading-control);line-height:1.6;gap:.8rem;padding:1rem}
 :root .result-review summary>span{min-width:0;overflow-wrap:anywhere}
 :root .result-review .result-review-body{padding:0 1.25rem 1.5rem}
 
 /* Entrada, preferências e orientações do aplicativo. */
-:root .dialog{max-width:34rem;padding:1.8rem;scroll-padding:1.25rem}
+:root .dialog{max-width:34rem;padding:1.5rem;scroll-padding:1.25rem}
 :root .detail-dialog{max-width:48rem}
-:root .dialog h2,:root .pwa-dialog h2{font-size:1.75rem;line-height:1.4;max-width:100%;padding-right:1.7rem}
+:root .dialog h2,:root .pwa-dialog h2{font-size:1.5rem;line-height:1.4;max-width:100%;padding-right:1.7rem}
 :root .dialog .eyebrow{max-width:calc(100% - 2.5rem)}
 :root .dialog-close{font-size:1.4rem;width:2.75rem;height:2.75rem;min-width:44px;min-height:44px}
 :root .dialog-description,:root .auth-switch,:root .form-error{font-size:var(--reading-control);line-height:1.75}
@@ -196,19 +196,19 @@
 :root .auth-form{gap:1rem}
 :root .toast{font-size:var(--reading-control);line-height:1.65;max-width:min(35rem,calc(100vw - 28px));overflow-wrap:anywhere}
 :root .app-footer{color:var(--muted);line-height:1.7;flex-wrap:wrap}
-:root .pwa-banner-copy h2{font-size:1.125rem;line-height:1.5}
+:root .pwa-banner-copy h2{font-size:1rem;line-height:1.5}
 :root .pwa-banner-copy p,:root .pwa-feedback,:root .pwa-update-notice,
 :root .pwa-dialog .pwa-intro,:root .pwa-steps li,:root .pwa-help-note{
   font-size:var(--reading-control);line-height:1.75;
 }
 :root .pwa-dialog{max-width:35rem}
-:root .pwa-banner{flex-wrap:wrap;gap:1rem;padding:1.1rem}
+:root .pwa-banner{flex-wrap:wrap;gap:.85rem;padding:1rem}
 :root .pwa-banner-actions{max-width:100%;padding-left:0}
 :root .pwa-dialog-actions .btn{font-size:var(--reading-control)}
-:root .pwa-steps{gap:1.1rem}
+:root .pwa-steps{gap:1rem}
 :root .pwa-steps li{grid-template-columns:2rem minmax(0,1fr);gap:.7rem}
 :root .pwa-steps li:before{font-size:var(--reading-control);height:2rem;border-radius:.5rem}
-:root .pwa-help-note{padding:1rem}
+:root .pwa-help-note{padding:.85rem}
 
 @media(max-width:1200px){
   :root .two-col,:root .simulation-setup{grid-template-columns:minmax(0,1fr)}
@@ -225,11 +225,11 @@
   :root .topbar{min-height:4.25rem}
   :root .topbar-actions{gap:.5rem}
   :root .main-content{padding-bottom:2rem}
-  :root .mobile-nav{align-items:stretch;gap:.2rem;padding-top:.5rem}
-  :root .mobile-nav button{font-size:var(--reading-small);line-height:1.3;min-width:0;max-width:100%;padding:.4rem .15rem;gap:.35rem}
-  :root .mobile-nav button span{max-width:100%;overflow-wrap:anywhere;white-space:normal}
-  :root .mobile-nav button svg{width:1.4rem;height:1.4rem;flex:none}
-  :root .app-footer{padding-bottom:calc(8rem + env(safe-area-inset-bottom))}
+  :root .mobile-nav{align-items:stretch;flex-wrap:wrap;justify-content:center;gap:.2rem;padding-top:.45rem}
+  :root .mobile-nav button{font-size:var(--reading-small);line-height:1.3;flex:1 1 calc((100% - .8rem)/5);min-width:max-content;max-width:100%;min-height:44px;padding:.35rem .1rem;gap:.25rem}
+  :root .mobile-nav button span{max-width:100%;overflow-wrap:normal;white-space:nowrap}
+  :root .mobile-nav button svg{width:20px;height:20px;flex:none}
+  :root .app-footer{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
   :root .list-row{flex-wrap:wrap;align-items:flex-start}
   :root .list-row-text{flex-basis:calc(100% - 3rem)}
   :root .list-row .btn{max-width:100%}
@@ -240,8 +240,8 @@
   :root .question-sidebar{grid-template-columns:minmax(0,1fr)}
   :root .page-heading{display:block}
   :root .heading-actions{margin-top:1rem;flex-wrap:wrap}
-  :root .hero{grid-template-columns:minmax(0,1fr);padding:1.5rem;gap:1.25rem}
-  :root .hero-visual{justify-self:start;width:min(100%,10rem);padding-top:0}
+  :root .hero{grid-template-columns:minmax(0,1fr);padding:1.3rem;gap:1rem}
+  :root .hero-visual{justify-self:start;width:min(100%,8.5rem);padding-top:0}
   :root .hero-actions{grid-column:auto}
   :root .question-controls-left{flex:1 1 100%;align-items:stretch;flex-direction:column}
   :root .question-controls-left .hint{max-width:none;text-align:left}
@@ -256,35 +256,36 @@
   :root .global-search{padding:.35rem}
   :root .account-name{max-width:10ch}
   :root .stats-grid,:root .subject-grid{grid-template-columns:minmax(0,1fr)}
-  :root .stat-card{padding:1.25rem}
+  :root .stat-card{padding:1.1rem}
   :root .stat-icon{display:flex}
   :root .subject-card{min-height:0;gap:1rem}
   :root .subject-card strong{max-width:100%}
-  :root .question-card{padding:1.2rem .95rem}
-  :root .alternative{padding:.9rem .75rem;gap:.65rem}
-  :root .alternative .letter{width:1.9rem;height:1.9rem;min-width:1.9rem}
-  :root .alternative .answer-marker{padding-left:2.55rem}
+  :root .question-card{padding:1.1rem .95rem}
+  :root .alternative{padding:.75rem .7rem;gap:.65rem}
+  :root .alternative .letter{width:1.8rem;height:1.8rem;min-width:1.8rem}
+  :root .alternative .answer-marker{padding-left:2.45rem}
   :root .feedback-body,:root .context-content{padding:1rem}
   :root .filter-row{flex-wrap:wrap}
   :root .filter-row .search-field{flex-basis:100%}
   :root .filter-row .btn{flex:1 1 100%}
   :root .profile-actions .btn{width:100%}
-  :root .dialog{padding:1.4rem 1.1rem}
+  :root .dialog{padding:1.3rem 1.1rem}
   :root .dialog-actions,:root .pwa-dialog-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}
   :root .dialog-actions .btn,:root .pwa-dialog-actions .btn{width:100%}
   :root .result-grid{grid-template-columns:minmax(0,1fr);gap:.9rem}
   :root .result-grid>div{padding:.4rem 0}
-  :root .ranking-table tr{grid-template-columns:minmax(0,1fr);gap:1rem;padding:1.25rem}
+  :root .ranking-table tr{grid-template-columns:minmax(0,1fr);gap:.85rem;padding:1.1rem}
   :root .ranking-table td:first-child,:root .ranking-table td:nth-child(2){grid-column:auto}
   :root .ranking-table td{gap:.3rem}
   :root .ranking-person{line-height:1.6}
-  /* Três atalhos na primeira linha e dois na segunda, com rótulos inteiros.
-     O mínimo intrínseco permite menos colunas quando o navegador amplia o texto. */
-  :root .mobile-nav{flex-wrap:wrap;justify-content:center;gap:.35rem .5rem}
-  :root .mobile-nav button{flex:1 1 calc((100% - 1rem)/3);min-width:max-content;max-width:100%;padding:.25rem .15rem;gap:.2rem}
-  :root .mobile-nav button svg{width:20px;height:20px}
-  :root .mobile-nav button span{white-space:nowrap;overflow-wrap:normal}
-  :root .app-footer{padding-bottom:calc(10rem + max(0px,14rem - 100vw) + env(safe-area-inset-bottom))}
+  /* Cinco atalhos na mesma linha; só quebra quando a fonte do navegador exige. */
+  :root .mobile-nav{gap:.2rem}
+  :root .mobile-nav button{padding:.3rem .1rem;gap:.2rem}
+  :root .app-footer{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+  /* Rótulos inteiros em telas de 320px, com a mesma área de toque. */
+  :root .mobile-nav button{font-size:.75rem}
 }
 @media(display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){
   :root .topbar{height:auto;padding-top:calc(.65rem + env(safe-area-inset-top))}

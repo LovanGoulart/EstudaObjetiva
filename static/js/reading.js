@@ -2,9 +2,10 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'foco.reading.size';
+  // Escala recalibrada: a antiga ampliação global não é reaplicada na atualização.
+  const STORAGE_KEY = 'foco.reading.scale.v2';
   const levels = ['comfortable', 'large', 'extra-large'];
-  const labels = ['Confortável', 'Grande', 'Extra grande'];
+  const labels = ['Normal', 'Maior', 'Ampliado'];
   const root = document.documentElement;
   let current = readPreference();
   let decrease;

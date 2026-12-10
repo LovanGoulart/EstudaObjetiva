@@ -168,7 +168,7 @@
   }
   async function renderContest(rid) {
     $('#main').innerHTML=title('Meu concurso','Um roteiro de estudo baseado nos documentos de Novo Cabrais.')+loading('Preparando o roteiro do edital…');
-    const data=await api('/static/data/novo-cabrais.json?v=1.4.0');
+    const data=await api('/static/data/novo-cabrais.json?v=1.4.1');
     if(rid!==state.renderId)return;
     const exam=data.exam, subjects=data.syllabus.subjects;
     const questionCount=exam.subjects.reduce((total,item)=>total+item.questions,0);

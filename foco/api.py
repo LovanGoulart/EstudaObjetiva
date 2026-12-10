@@ -85,7 +85,7 @@ def start_session(user):
 
 @api.get('/health')
 def health():
-    return jsonify(status='ok',version='1.4.0',questions=current_app.extensions['catalog']['total'])
+    return jsonify(status='ok',version='1.4.1',questions=current_app.extensions['catalog']['total'])
 
 @api.get('/bootstrap')
 def bootstrap():

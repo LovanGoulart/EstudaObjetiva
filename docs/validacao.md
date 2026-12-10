@@ -132,6 +132,18 @@ As capturas do marca-texto no computador e no modo noturno móvel foram inspecio
 
 A página offline respeitou o tema noturno e o tamanho Extra grande. O amarelo neon do marca-texto manteve texto escuro nos dois temas. Capturas finais do guia no computador/celular e de questão marcada foram inspecionadas visualmente.
 
+## Atualização 1.4.1: escala discreta sem ampliar a estrutura
+
+A revisão foi concentrada na apresentação e na preferência de leitura. A raiz do documento permanece em 100% nos três níveis. Enunciados, alternativas, textos de apoio e explicações usam **17/18/19 px**, e os parágrafos gerais usam **15/16/17 px**, considerando a fonte padrão do navegador. Menus, botões, títulos e largura lateral não são ampliados pelo controle A−/A+.
+
+Foram conferidos **130 cenários de layout** em Chromium: dez telas em quatro larguras (320, 390, 844 e 1440 px) nos três tamanhos, mais as dez telas em modo noturno a 390 px. Nenhum cenário apresentou cortes laterais de conteúdo ou erro de JavaScript. Foram comparadas as alturas do cabeçalho e rodapé, a largura lateral e a posição horizontal do conteúdo entre os três níveis: permaneceram estáveis em cada largura.
+
+A rodada principal aprovou 150 de 151 verificações e identificou uma quebra indesejada do quinto atalho do rodapé em 320 px. O rótulo dos atalhos em telas até 360 px foi ajustado para 12 px. A conferência focalizada posterior aprovou **10 verificações**, cobrindo 320, 360 e 390 px nas três escalas: cinco atalhos em uma linha, nomes inteiros e áreas de toque de pelo menos 44 px. Os demais rótulos do rodapé permanecem em 13 px.
+
+Também foram confirmados: início em **Normal** mesmo quando havia uma preferência antiga de ampliação máxima; persistência da nova escala; sincronização entre abas; preservação da alternativa e do marca-texto ao mudar a fonte; ausência de envio de respostas por essa ação; 19 recursos públicos da versão 1.4.1 no cache PWA; página offline sem ampliação global. As capturas de 320, 390 e 1440 px foram inspecionadas visualmente.
+
+Nenhuma regra de autenticação, correção, ranking ou simulado foi alterada. A suíte de backend aprovada na versão 1.4 continua documentada acima; esta revisão verificou a apresentação, as interações e o pacote extraído.
+
 ## Escopo da validação
 
 Os testes usam contas e bancos temporários, excluídos do pacote de entrega. Não houve publicação na conta de hospedagem do usuário, teste nativo em Windows, certificação formal de acessibilidade ou teste de carga para milhares de pessoas. O iniciador do Windows e o roteiro de PythonAnywhere foram preparados com o projeto; o funcionamento real na hospedagem depende da configuração e dos recursos da conta utilizada.

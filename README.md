@@ -2,7 +2,7 @@
 
 Sistema de estudo em **Python, Flask, SQLite, HTML, CSS e JavaScript**, com questões transcritas dos cadernos enviados da banca Objetiva. Não exige assinatura, chave de API, serviço de IA, Node.js ou etapa de compilação para funcionar.
 
-## Versão 1.4 — menu fixo, dia/noite e marca-texto
+## Versão 1.4.1 — leitura equilibrada e layout estável
 
 A interface usa azul-marinho na estrutura, azul nas ações e fundos azuis claros. Questões, revisão, simulados, resultados, ranking, glossário, fontes, preferências e janelas de cadastro/consulta se adaptam à largura disponível. No celular, o ranking se transforma em cartões, os campos têm fontes maiores e os controles oferecem espaço para toque.
 
@@ -10,11 +10,13 @@ Datas completas aparecem em **dd/mm/aaaa**, horários no formato de **24 horas**
 
 ### Ajustar o tamanho do texto
 
-O sistema abre com letras maiores em enunciados, alternativas, explicações, menus e formulários. A leitura principal ganhou mais espaço entre as linhas, e os textos de apoio usam maior contraste.
+O sistema abre com um tamanho de leitura próximo do visual original, com um pequeno aumento nos enunciados, alternativas e explicações. Os menus, botões e títulos mantêm proporções compactas.
 
-No alto da página, use **A−** e **A+** para escolher entre **Confortável**, **Grande** e **Extra grande**. O menu superior e esses controles permanecem visíveis durante a rolagem. O tamanho Confortável já é ampliado em relação às versões anteriores. A preferência é aplicada às telas do sistema e lembrada neste navegador ou instalação do aplicativo, quando o armazenamento está disponível. Alterar o tamanho não recarrega a página, não desmarca alternativas e não envia respostas.
+No alto da página, use **A−** e **A+** para escolher entre **Normal**, **Maior** e **Ampliado**. O menu superior e esses controles permanecem visíveis durante a rolagem. O ajuste muda o texto de leitura e os parágrafos, sem ampliar os menus, os botões ou a largura da estrutura. A preferência é lembrada neste navegador ou instalação do aplicativo, quando o armazenamento está disponível. Alterar o tamanho não recarrega a página, não desmarca alternativas e não envia respostas.
 
-Com o tamanho padrão de fonte do navegador, os enunciados e alternativas usam **20 px**, **22,5 px** ou **25 px**, respectivamente. Os textos de apoio, menus e campos também aumentam. Em telas estreitas, os atalhos do rodapé se distribuem em mais de uma linha para manter os nomes inteiros.
+Com o tamanho padrão de fonte do navegador, os enunciados e alternativas usam **17 px**, **18 px** ou **19 px**, respectivamente. Os textos gerais usam 15, 16 ou 17 px. Menus e botões ficam em 14 px; informações auxiliares, em 13 px; campos de formulário, em 16 px. Os cinco atalhos do rodapé voltam a caber em uma linha nas larguras móveis verificadas, com rótulos de 12 px nas telas de até 360 px e 13 px nas demais.
+
+Na primeira abertura da versão 1.4.1, a escala anterior é recalibrada para **Normal**, evitando reaplicar a ampliação excessiva das versões anteriores. Depois disso, a nova escolha fica salva normalmente. O tema, as marcações de texto e o histórico continuam preservados.
 
 Os controles do navegador para zoom continuam disponíveis. Em aparelhos ou navegadores diferentes, escolha novamente o tamanho que preferir.
 
@@ -294,6 +296,8 @@ instance/                 Dados locais, criados ao iniciar
 ## Validação e limites operacionais
 
 O projeto inclui testes de correção, tentativas repetidas, concorrência na primeira resposta, autenticação, CSRF, separação entre contas, ranking, revisão, exportação, simulados, expiração e integridade do banco de questões.
+
+Na versão 1.4.1, foram conferidos **130 cenários de layout**, com letras de 17/18/19 px e menus estáveis. Uma quebra do rodapé em 320 px foi corrigida e confirmada em dez verificações focalizadas. A atualização inicia na escala Normal, mantém marcações e alternativas, salva a nova preferência e carrega os recursos da versão pelo PWA. Não houve erro de JavaScript nos fluxos examinados.
 
 Na versão 1.4, os **19 testes de backend passaram novamente**. O cabeçalho, o menu lateral e os controles passaram em **244 verificações**; o modo noturno e suas telas passaram em **225 verificações**, incluindo amostras de contraste do texto renderizado; o roteiro do concurso passou em **37 verificações**, com **24 cenários de layout**. O marca-texto passou em **29 verificações** com gestos de toque emulados no Chromium e seleção no computador. A integração entre preferências, marca-texto e PWA passou em **15 verificações adicionais**. Os detalhes de escopo e limitações estão em `docs/validacao.md`.
 
