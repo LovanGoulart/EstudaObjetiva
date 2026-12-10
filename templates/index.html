@@ -21,6 +21,30 @@
   <link rel="stylesheet" href="/static/css/concurso.css?v=1.4.2">
   <link rel="stylesheet" href="/static/css/highlighter.css?v=1.4.2">
   <link rel="stylesheet" href="/static/css/theme.css?v=1.4.2">
+  <style>
+    /* Menu lateral compacto: sem rolagem e sem os blocos informativos. */
+    @media (max-width: 800px) {
+      #sidebar {
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden;
+        padding-top: clamp(8px, 2dvh, 20px);
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
+      }
+      #sidebar .brand { padding-bottom: clamp(8px, 2dvh, 18px); }
+      #sidebar .workspace-label { margin-bottom: clamp(4px, 1dvh, 10px); }
+      #sidebar .desktop-nav { gap: clamp(0px, .45dvh, 4px); min-height: 0; }
+      #sidebar .nav-item {
+        min-height: clamp(31px, 5.5dvh, 44px);
+        padding-top: clamp(3px, .8dvh, 8px);
+        padding-bottom: clamp(3px, .8dvh, 8px);
+      }
+      #sidebar .nav-divider { margin-top: clamp(3px, .9dvh, 9px); margin-bottom: clamp(3px, .9dvh, 9px); }
+      #sidebar .sidebar-bottom { margin-top: auto; padding-top: clamp(4px, 1dvh, 10px); }
+      #sidebar .sidebar-settings { min-height: 34px; padding-top: 5px; padding-bottom: 5px; }
+      #sidebar .sidebar-version { margin-top: 4px; }
+    }
+  </style>
   <script src="/static/js/pwa.js?v=1.4.2" defer></script>
   <script src="/static/js/app.js?v=1.4.2" defer></script>
   <script src="/static/js/highlighter.js?v=1.4.2" defer></script>
@@ -36,8 +60,7 @@
     <div class="workspace-label">SEU ESPAÇO DE ESTUDOS</div>
     <nav id="desktopNav" class="desktop-nav"></nav>
     <div class="sidebar-bottom">
-      <div class="sidebar-note"><span class="tiny-tag">UM PASSO POR DIA</span><p>Entenda o erro.<br>Fortaleça o aprendizado.</p><div class="note-line"></div></div>
-      <button class="sidebar-settings pwa-menu-button" id="pwaMenuButton" data-pwa-action="primary" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M10 18h4M9 6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span id="pwaMenuLabel">Instalar aplicativo</span></button>
+      <button class="sidebar-settings pwa-menu-button" id="pwaMenuButton" hidden data-pwa-action="primary" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M10 18h4M9 6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span id="pwaMenuLabel">Instalar aplicativo</span></button>
       <button class="sidebar-settings" data-route="perfil" type="button"><span aria-hidden="true">⚙</span> Preferências</button>
       <p class="sidebar-version">Edição de estudos · 1.4.2</p>
     </div>
