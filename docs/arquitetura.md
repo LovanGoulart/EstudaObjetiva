@@ -6,6 +6,12 @@ O navegador carrega uma estrutura HTML e arquivos CSS e JavaScript locais. O Jav
 
 O projeto usa uma fábrica `create_app`, que permite instanciar um banco temporário para testes sem tocar nas contas de uma instalação. Conexões SQLite são abertas por contexto de requisição e fechadas ao final; WAL e `busy_timeout` dão suporte ao uso concorrente moderado.
 
+## Preferências de leitura
+
+O script `reading.js` aplica a preferência de tamanho ao elemento raiz antes da renderização do conteúdo. O atributo `data-reading-size` seleciona Confortável, Grande ou Extra grande. A tipografia usa unidades relativas, e o zoom do navegador permanece livre.
+
+A escolha fica na chave local `foco.reading.size` e é sincronizada entre abas do mesmo navegador. Se o armazenamento estiver bloqueado, o ajuste continua funcionando na página atual. A alteração modifica somente a apresentação e preserva os elementos das questões, as alternativas e o estado dos simulados. Os recursos de leitura também fazem parte do cache público do PWA.
+
 ## Aplicativo instalável
 
 O manifesto é servido por `/manifest.webmanifest`, com identidade estável `/` e referência ao domínio da própria instalação. O script independente `static/js/pwa.js` cuida dos convites, das instruções e dos recursos de instalação disponíveis no navegador; o estudo continua funcionando quando esses recursos não estão disponíveis.

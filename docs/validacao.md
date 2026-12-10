@@ -77,6 +77,20 @@ O ciclo de atualização passou em **cinco verificações adicionais**, usando u
 
 A instalação nativa e a transferência de abertura em Android, iPhone ou computador não foram executadas em aparelhos físicos. As orientações de conferência após publicar em HTTPS estão em `pwa.md`.
 
+## Atualização 1.3: letras maiores e preferência de leitura
+
+Foram aprovadas **258 verificações de interface**, incluindo **118 cenários de layout**, em Chromium. A matriz principal cobriu as nove telas em 320, 390, 768 e 1.440 pixels, nos níveis Confortável, Grande e Extra grande. Não houve cortes laterais de conteúdo nos casos testados nem erros de JavaScript na execução final.
+
+- Enunciados e alternativas medidos em 20 px, 22,5 px e 25 px, com fonte padrão do navegador. Os elementos de texto visíveis inspecionados não ficaram abaixo de 14 px no nível inicial.
+- Correção comentada, consulta de conceito, instruções PWA, simulado em andamento, confirmação de finalização, resultado, entrada e cadastro conferidos com texto ampliado.
+- Questão e alternativa preservadas ao alterar a fonte. A operação não enviou respostas nem modificou o histórico.
+- Preferência restaurada após recarregar e abrir outra aba; alteração sincronizada entre abas. Valores inválidos retornaram ao padrão e o controle funcionou com armazenamento bloqueado.
+- Fonte base ampliada a 200% conferida em uma largura de 768 pixels. A navegação inferior também teve revisão visual para manter seus rótulos inteiros em telas estreitas.
+- Os três novos recursos de leitura foram encontrados no cache público do PWA. A página de orientação offline carregou com a preferência Extra grande, sem depender dos controles da página principal.
+- Capturas selecionadas dos níveis Confortável e Extra grande foram inspecionadas visualmente. O conteúdo das questões e do glossário permanece sem alterações nesta atualização.
+
+Esta revisão foi concentrada na apresentação e no estado da interface. Os testes de backend da versão 1.2 permanecem descritos acima; não houve alteração das regras de autenticação, correção ou pontuação na versão 1.3.
+
 ## Escopo da validação
 
 Os testes usam contas e bancos temporários, excluídos do pacote de entrega. Não houve publicação na conta de hospedagem do usuário, teste nativo em Windows, certificação formal de acessibilidade ou teste de carga para milhares de pessoas. O iniciador do Windows e o roteiro de PythonAnywhere foram preparados com o projeto; o funcionamento real na hospedagem depende da configuração e dos recursos da conta utilizada.

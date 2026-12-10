@@ -2,15 +2,25 @@
 
 Sistema de estudo em **Python, Flask, SQLite, HTML, CSS e JavaScript**, com questões transcritas dos cadernos enviados da banca Objetiva. Não exige assinatura, chave de API, serviço de IA, Node.js ou etapa de compilação para funcionar.
 
-## Versão 1.2 — aplicativo instalável, azul e responsivo
+## Versão 1.3 — letras maiores e ajuste de leitura
 
 A interface usa azul-marinho na estrutura, azul nas ações e fundos azuis claros. Questões, revisão, simulados, resultados, ranking, glossário, fontes, preferências e janelas de cadastro/consulta se adaptam à largura disponível. No celular, o ranking se transforma em cartões, os campos têm fontes maiores e os controles oferecem espaço para toque.
 
 Datas completas aparecem em **dd/mm/aaaa**, horários no formato de **24 horas**, com fuso **America/Sao_Paulo**, e números no padrão brasileiro, como **1.234,56** e **87,5%**. Essa apresentação independe do idioma configurado no navegador. Os formatos estruturados da API e dos arquivos de exportação continuam próprios para processamento por software.
 
+### Ajustar o tamanho do texto
+
+O sistema abre com letras maiores em enunciados, alternativas, explicações, menus e formulários. A leitura principal ganhou mais espaço entre as linhas, e os textos de apoio usam maior contraste.
+
+No alto da página, use **A−** e **A+** para escolher entre **Confortável**, **Grande** e **Extra grande**. O tamanho Confortável já é ampliado em relação às versões anteriores. A preferência é aplicada às telas do sistema e lembrada neste navegador ou instalação do aplicativo, quando o armazenamento está disponível. Alterar o tamanho não recarrega a página, não desmarca alternativas e não envia respostas.
+
+Com o tamanho padrão de fonte do navegador, os enunciados e alternativas usam **20 px**, **22,5 px** ou **25 px**, respectivamente. Os textos de apoio, menus e campos também aumentam. Em telas estreitas, os atalhos do rodapé se distribuem em mais de uma linha para manter os nomes inteiros.
+
+Os controles do navegador para zoom continuam disponíveis. Em aparelhos ou navegadores diferentes, escolha novamente o tamanho que preferir.
+
 ### Instalar no celular ou computador
 
-O Foco Concurso agora é um **PWA**: pode ser instalado pelo navegador e aberto pelo seu próprio ícone. A instalação é opcional. Use **Instalar aplicativo** no menu ou no convite da página.
+O Foco Concurso é um **PWA**: pode ser instalado pelo navegador e aberto pelo seu próprio ícone. A instalação é opcional. Use **Instalar aplicativo** no menu ou no convite da página.
 
 - **Android:** toque em **Instalar aplicativo** e confirme a opção oferecida pelo navegador. Se o botão abrir instruções, siga o menu do navegador para instalar ou adicionar à tela inicial.
 - **iPhone/iPad:** abra o endereço no Safari, toque em **Compartilhar → Adicionar à Tela de Início → Adicionar**. Quando houver a opção **Abrir como App da Web**, mantenha-a ativada.
@@ -238,6 +248,8 @@ instance/                 Dados locais, criados ao iniciar
 ## Validação e limites operacionais
 
 O projeto inclui testes de correção, tentativas repetidas, concorrência na primeira resposta, autenticação, CSRF, separação entre contas, ranking, revisão, exportação, simulados, expiração e integridade do banco de questões.
+
+Na atualização 1.3, **258 verificações de interface passaram**, incluindo **118 cenários de layout**. Foram conferidos os três tamanhos nas nove telas, a persistência e a sincronização da preferência entre abas, o funcionamento com armazenamento bloqueado, a preservação de questões e simulados e o carregamento dos novos recursos pelo PWA. Nenhum erro de JavaScript foi observado na execução final.
 
 Na versão 1.2, a suíte completa passou em **19 testes de backend**. A integração do PWA teve **81 verificações**, incluindo **42 cenários de layout**, e o ciclo de atualização passou em outras cinco verificações. O Chromium reconheceu o manifesto sem erros de instalabilidade. Foram conferidos cancelamento, instruções para iPhone, identificação de instalação, preservação do simulado, cache público, reconexão e tratamento da recusa de abertura pelo navegador. A instalação física em Android/iPhone depende da publicação em HTTPS e deve ser conferida nos aparelhos utilizados.
 

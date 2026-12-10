@@ -1,7 +1,7 @@
 /* Foco Concurso: somente recursos públicos são mantidos no cache do PWA. */
 'use strict';
 
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const CACHE_PREFIX = 'foco-public-';
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
 const OFFLINE_URL = '/static/offline.html';
@@ -9,8 +9,11 @@ const PUBLIC_ASSETS = [
   OFFLINE_URL,
   `/static/css/style.css?v=${VERSION}`,
   `/static/css/pwa.css?v=${VERSION}`,
+  `/static/css/reading.css?v=${VERSION}`,
+  `/static/css/reading-controls.css?v=${VERSION}`,
   `/static/js/app.js?v=${VERSION}`,
   `/static/js/pwa.js?v=${VERSION}`,
+  `/static/js/reading.js?v=${VERSION}`,
   `/static/icon.svg?v=${VERSION}`,
   '/static/icons/icon-192.png',
   '/static/icons/icon-512.png',
