@@ -1,4 +1,4 @@
-/* Ajuste discreto de leitura: a fonte do conteúdo muda, a estrutura permanece estável. */
+/* Leitura confortável com proporções fixas e estrutura estável. */
 :root{
   font-size:100%;
   --muted:#52647d;
@@ -7,8 +7,6 @@
   --reading-control:.875rem;
   --reading-small:.8125rem;
 }
-:root[data-reading-size="large"]{--reading-text:1.125rem;--reading-body:1rem}
-:root[data-reading-size="extra-large"]{--reading-text:1.1875rem;--reading-body:1.0625rem}
 :root body{font-size:var(--reading-body);line-height:1.65}
 :root h1,:root .page-heading h1{font-size:clamp(1.5625rem,2vw + 1rem,2rem);line-height:1.3;letter-spacing:-.025em}
 :root h2,:root .section-heading h2,:root .empty-state h2{font-size:1.25rem;line-height:1.4;letter-spacing:-.02em}
@@ -16,7 +14,7 @@
 :root p{line-height:1.65}
 :root .page-heading p{font-size:var(--reading-body);line-height:1.65;max-width:70ch}
 
-/* Informações auxiliares continuam legíveis em todos os níveis. */
+/* Informações auxiliares continuam legíveis sem aumentar os menus. */
 :root :is(.small,.eyebrow,.tiny-tag,.workspace-label,.sidebar-version,.breadcrumb,
  .date-chip,.stat-top,.stat-foot,.subject-card small,.progress-label,
  .subject-progress small,.recent-item small,.count-pill,.field-help,.question-position,
@@ -41,7 +39,7 @@
 :root .nav-item .nav-count{font-size:.75rem;line-height:1.5;flex:none;white-space:nowrap;overflow-wrap:normal}
 :root .sidebar{padding-bottom:max(1.25rem,env(safe-area-inset-bottom))}
 
-/* Os níveis A−/A+ não mudam a largura lateral nem a margem do conteúdo. */
+/* A largura lateral acompanha a largura da tela. */
 @media(min-width:801px){
   :root{--reading-sidebar-width:14.9375rem}
   :root .sidebar{width:var(--reading-sidebar-width)}
@@ -74,7 +72,7 @@
 :root .term-tag{padding:.5rem .65rem}
 :root .step-icon{font-size:var(--reading-control);width:2rem;height:2rem}
 
-/* Cabeçalho sem altura rígida: nomes e cronômetro podem quebrar linha. */
+/* Cabeçalho sem altura rígida; o cronômetro pode ocupar outra linha. */
 :root .topbar{height:auto;min-height:4.5rem;padding-top:.5rem;padding-bottom:.5rem;align-items:center;flex-wrap:wrap}
 :root .topbar-left,:root .topbar-actions{min-width:0}
 :root .topbar-actions{flex-wrap:wrap;gap:.65rem}

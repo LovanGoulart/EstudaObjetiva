@@ -174,13 +174,6 @@
 :root[data-theme="dark"] .pwa-help-note{background:#1d3555;color:#c1d5f2}
 :root[data-theme="dark"] .pwa-dialog-status{background:#203957;color:#d1e2f9;border-color:#9bc4ff}
 
-/* A preferência de fonte continua disponível nos dois temas. */
-:root[data-theme="dark"] .reading-toolbar{background:var(--paper)}
-:root[data-theme="dark"] :is(.reading-toolbar-label,.reading-size-value){color:#cadbf0}
-:root[data-theme="dark"] .reading-size-button{background:#203b5e;color:#d5e6ff;border-color:#5c81b0}
-:root[data-theme="dark"] .reading-size-button:hover:not(:disabled){background:#2e517d;border-color:#9ec4f5}
-:root[data-theme="dark"] .reading-size-button:focus-visible{outline-color:#a4cbff}
-
 /* O cartão da página sem conexão usa os mesmos tons do aplicativo. */
 :root[data-theme="dark"] .card > .mark ~ p{color:var(--muted)}
 :root[data-theme="dark"] .card > .mark ~ .eyebrow{color:var(--accent)}

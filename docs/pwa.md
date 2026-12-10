@@ -1,8 +1,8 @@
 # Foco Concurso como aplicativo
 
-Versão **1.4.1**.
+Versão **1.4.2**.
 
-Você pode instalar o Foco Concurso para acessá-lo pelo ícone do celular ou computador. A instalação é opcional e depende da sua confirmação. As respostas e o histórico continuam associados à sua conta no servidor. O tamanho do texto, o tema e as marcações de leitura ficam no navegador ou na instalação do aplicativo utilizada.
+Você pode instalar o Foco Concurso para acessá-lo pelo ícone do celular ou computador. A instalação é opcional e depende da sua confirmação. As respostas e o histórico continuam associados à sua conta no servidor. O tema e as marcações de leitura ficam no navegador ou na instalação do aplicativo utilizada. O sistema utiliza uma escala fixa de leitura, sem os antigos controles A−/A+.
 
 ## Instalar no Android
 
@@ -49,7 +49,7 @@ No PythonAnywhere, deixe estas rotas chegarem à aplicação Flask:
 - `/service-worker.js`: script do service worker, com escopo para a aplicação.
 - `/manifest.webmanifest`: manifesto com identidade estável, URLs da aplicação e ícones.
 
-O mapeamento estático opcional deve usar `/static/`. **Não configure um mapeamento estático para `/`**, pois isso impede que as rotas necessárias sejam atendidas pelo Flask. Depois de enviar a versão 1.4.1, clique em **Reload** na aba **Web**.
+O mapeamento estático opcional deve usar `/static/`. **Não configure um mapeamento estático para `/`**, pois isso impede que as rotas necessárias sejam atendidas pelo Flask. Depois de enviar a versão 1.4.2, clique em **Reload** na aba **Web**.
 
 Preserve a pasta `instance/` ao atualizar os arquivos. Ela contém o banco de contas e progresso e a chave de sessão. O ZIP de distribuição não inclui dados pessoais de uma instalação.
 

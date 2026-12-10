@@ -142,6 +142,29 @@ A rodada principal aprovou 150 de 151 verificações e identificou uma quebra in
 
 Também foram confirmados: início em **Normal** mesmo quando havia uma preferência antiga de ampliação máxima; persistência da nova escala; sincronização entre abas; preservação da alternativa e do marca-texto ao mudar a fonte; ausência de envio de respostas por essa ação; 19 recursos públicos da versão 1.4.1 no cache PWA; página offline sem ampliação global. As capturas de 320, 390 e 1440 px foram inspecionadas visualmente.
 
+## Atualização 1.4.2: cabeçalho compacto e filtros imediatos
+
+### Filtros
+
+**38 verificações aprovadas** em Chromium, usando 22 requisições reais à API de questões, sem erros de JavaScript. A cobertura incluiu:
+
+- Matéria, concurso, assunto e inclusão de questões editoriais aplicados imediatamente.
+- Retorno à primeira questão ao mudar filtros e lista de assuntos atualizada ao trocar matéria.
+- Digitação sem iniciar pesquisa; botão Filtrar e Enter aplicando apenas a palavra, mantendo as seleções já ativas.
+- Rascunho da palavra preservado e não aplicado ao mudar os demais filtros ou as abas de questões.
+- Abas Todas, Não respondidas, Meus erros e Favoritas por clique; orientação de conta para visitantes nos filtros pessoais.
+- Limpeza completa dos campos e resultados, paginação e descarte de respostas atrasadas de seleções anteriores.
+
+### Cabeçalho e aplicativo
+
+**24 verificações de integração aprovadas**, sem erros de JavaScript. O aplicativo completo foi conferido em 320, 390 e 1440 px, com conta conectada, visitante e cronômetro do simulado. A conta permaneceu compacta à direita, os alvos de toque mantiveram pelo menos 44 px e os cinco atalhos do rodapé permaneceram na mesma linha. O menu Mais abriu e fechou corretamente por navegação, Escape e acesso à instalação do app, mantendo seu estado acessível atualizado.
+
+Os controles A−/A+ e o hamburger superior deixaram o documento. A fonte das questões permaneceu em **17 px**, inclusive quando havia uma preferência antiga de ampliação máxima. O cabeçalho continuou fixo durante a rolagem; a lupa abriu a busca de conceitos; a conta abriu preferências; e o atalho do cronômetro retomou o simulado. O tema e o marca-texto permaneceram funcionais e foram restaurados após recarregar. A alternativa selecionada foi preservada ao mudar o tema.
+
+Além da integração, **28 cenários isolados de HTML/CSS** cobriram 320, 390, 520, 800, 844, 1024 e 1440 px nos dois temas, com nomes longos e com/sem simulado ativo. Todos passaram sem transbordamento horizontal. As capturas do aplicativo completo em 390 px, nos modos dia e noite, foram inspecionadas visualmente.
+
+O service worker carregou os **17 recursos públicos da versão 1.4.2**, sem os arquivos removidos de controle da fonte e sem dados de conta no cache. A página offline abriu com o tema salvo, e a reconexão retornou ao aplicativo. A validação usa Chromium com dimensões de tela emuladas; esta atualização não foi instalada fisicamente em um Android ou iPhone.
+
 Nenhuma regra de autenticação, correção, ranking ou simulado foi alterada. A suíte de backend aprovada na versão 1.4 continua documentada acima; esta revisão verificou a apresentação, as interações e o pacote extraído.
 
 ## Escopo da validação

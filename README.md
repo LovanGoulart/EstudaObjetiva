@@ -2,23 +2,31 @@
 
 Sistema de estudo em **Python, Flask, SQLite, HTML, CSS e JavaScript**, com questões transcritas dos cadernos enviados da banca Objetiva. Não exige assinatura, chave de API, serviço de IA, Node.js ou etapa de compilação para funcionar.
 
-## Versão 1.4.1 — leitura equilibrada e layout estável
+## Versão 1.4.2 — cabeçalho compacto e filtros imediatos
 
 A interface usa azul-marinho na estrutura, azul nas ações e fundos azuis claros. Questões, revisão, simulados, resultados, ranking, glossário, fontes, preferências e janelas de cadastro/consulta se adaptam à largura disponível. No celular, o ranking se transforma em cartões, os campos têm fontes maiores e os controles oferecem espaço para toque.
 
 Datas completas aparecem em **dd/mm/aaaa**, horários no formato de **24 horas**, com fuso **America/Sao_Paulo**, e números no padrão brasileiro, como **1.234,56** e **87,5%**. Essa apresentação independe do idioma configurado no navegador. Os formatos estruturados da API e dos arquivos de exportação continuam próprios para processamento por software.
 
-### Ajustar o tamanho do texto
+### Cabeçalho e tamanho do texto
 
-O sistema abre com um tamanho de leitura próximo do visual original, com um pequeno aumento nos enunciados, alternativas e explicações. Os menus, botões e títulos mantêm proporções compactas.
+No celular, o menu superior permanece fixo, com lupa, opção de dia/noite e conta do usuário. O botão da conta ocupa apenas o espaço necessário, fica à direita e abrevia visualmente nomes muito longos. O menu completo é aberto por **Mais**, no rodapé. No computador, o menu lateral permanece disponível.
 
-No alto da página, use **A−** e **A+** para escolher entre **Normal**, **Maior** e **Ampliado**. O menu superior e esses controles permanecem visíveis durante a rolagem. O ajuste muda o texto de leitura e os parágrafos, sem ampliar os menus, os botões ou a largura da estrutura. A preferência é lembrada neste navegador ou instalação do aplicativo, quando o armazenamento está disponível. Alterar o tamanho não recarrega a página, não desmarca alternativas e não envia respostas.
+Os controles **A−/A+** foram retirados. O tamanho de leitura fica próximo do visual original, com um pequeno aumento nos enunciados, alternativas e explicações. Os menus, botões e títulos mantêm proporções compactas. Uma ampliação salva em versões anteriores deixa de ser aplicada.
 
-Com o tamanho padrão de fonte do navegador, os enunciados e alternativas usam **17 px**, **18 px** ou **19 px**, respectivamente. Os textos gerais usam 15, 16 ou 17 px. Menus e botões ficam em 14 px; informações auxiliares, em 13 px; campos de formulário, em 16 px. Os cinco atalhos do rodapé voltam a caber em uma linha nas larguras móveis verificadas, com rótulos de 12 px nas telas de até 360 px e 13 px nas demais.
+Com o tamanho padrão de fonte do navegador, os enunciados, alternativas e explicações usam **17 px**. Os textos gerais usam 15 px; menus e botões, 14 px; informações auxiliares, 13 px; campos de formulário, 16 px. Os cinco atalhos do rodapé cabem em uma linha nas larguras móveis verificadas, com rótulos de 12 px nas telas de até 360 px e 13 px nas demais.
 
-Na primeira abertura da versão 1.4.1, a escala anterior é recalibrada para **Normal**, evitando reaplicar a ampliação excessiva das versões anteriores. Depois disso, a nova escolha fica salva normalmente. O tema, as marcações de texto e o histórico continuam preservados.
+O zoom e a ampliação oferecidos pelo navegador continuam disponíveis. O tema, as marcações de texto e o histórico continuam preservados.
 
-Os controles do navegador para zoom continuam disponíveis. Em aparelhos ou navegadores diferentes, escolha novamente o tamanho que preferir.
+### Filtrar as questões
+
+- **Matéria, Concurso e Assunto:** as questões são atualizadas assim que você escolhe uma opção. Ao trocar a matéria, a lista de assuntos acompanha a nova seleção.
+- **Todas, Não respondidas, Meus erros e Favoritas:** cada botão aplica seu filtro no próprio clique. As opções de revisão seguem o mesmo comportamento.
+- **Mostrar questões anuladas ou em revisão editorial:** a caixa aplica a mudança imediatamente.
+- **Filtrar:** aplica somente o texto digitado no campo de busca, dentro dos filtros já selecionados. Pressionar **Enter** nesse campo faz a mesma busca.
+- **Limpar:** remove os filtros e a busca e volta a todas as questões aptas ao treino.
+
+Um texto que você ainda está digitando não é pesquisado ao trocar a matéria ou clicar em outra aba. Ele permanece no campo até você usar **Filtrar** ou **Enter**. Uma palavra já pesquisada continua ativa enquanto os demais filtros são alterados.
 
 ### Escolher dia ou noite
 
@@ -123,7 +131,7 @@ Abra **http://127.0.0.1:8000**. A aplicação usa Waitress como servidor WSGI e 
 - Glossário com **452 conceitos pesquisáveis**, incluindo definições, exemplos, siglas e dicas.
 - Exportação do próprio progresso em JSON e backup completo do banco pelo terminal.
 - Interface para celular e computador, navegação por teclado, rótulos e mensagens acessíveis.
-- Menu superior fixo, controles de letras sempre disponíveis e opção de dia/noite.
+- Menu superior fixo e compacto, opção de dia/noite e acesso ao menu completo pelo rodapé no celular.
 - Marca-texto amarelo neon por gesto no celular ou seleção no computador, com apagamento parcial.
 - Roteiro de Novo Cabrais com programa, pesos, regras da objetiva e fontes oficiais.
 - Aplicativo PWA instalável, convite opcional, orientação para iPhone e atalho para abrir uma instalação existente conforme os recursos do navegador.
@@ -230,7 +238,7 @@ Referência de configuração: [documentação oficial do PythonAnywhere para Fl
 Para a instalação identificada em `/home/objetiva/EstudaObjetiva`, depois de colocar os arquivos desta versão na branch do GitHub, execute no Bash:
 
 ```bash
-cd /home/objetiva/EstudaObjetiva && git fetch origin && git switch upgrade-novo-sistema-09-12-26 && git pull --ff-only origin upgrade-novo-sistema-09-12-26
+cd /home/objetiva/EstudaObjetiva && git fetch origin && git switch 'atualização-10-12-26' && git pull --ff-only origin 'atualização-10-12-26'
 ```
 
 Depois clique em **Web → Reload**. O `cd` entra na pasta do repositório e evita o erro `not a git repository`. A entrega em ZIP, por si só, não atualiza o GitHub. Você também pode substituir diretamente os arquivos da instalação, preservando `instance/`, e clicar em Reload. Copie o conteúdo da pasta `foco_concursos/` do ZIP para a raiz do projeto existente, sem criar uma segunda instalação dentro dela.
@@ -296,6 +304,8 @@ instance/                 Dados locais, criados ao iniciar
 ## Validação e limites operacionais
 
 O projeto inclui testes de correção, tentativas repetidas, concorrência na primeira resposta, autenticação, CSRF, separação entre contas, ranking, revisão, exportação, simulados, expiração e integridade do banco de questões.
+
+Na versão 1.4.2, passaram **38 verificações dos filtros** e **24 verificações de integração do cabeçalho e PWA**, sem erros de JavaScript. Foram conferidos o menu pelo rodapé, a conta compacta, a fonte fixa, a preservação do tema e marca-texto e o cronômetro em telas de 320, 390 e 1440 px. Outros **28 cenários isolados de layout** cobriram sete larguras entre 320 e 1440 px, nos dois temas e com nomes longos. O cache público foi atualizado para os 17 recursos desta versão, sem os arquivos dos controles removidos.
 
 Na versão 1.4.1, foram conferidos **130 cenários de layout**, com letras de 17/18/19 px e menus estáveis. Uma quebra do rodapé em 320 px foi corrigida e confirmada em dez verificações focalizadas. A atualização inicia na escala Normal, mantém marcações e alternativas, salva a nova preferência e carrega os recursos da versão pelo PWA. Não houve erro de JavaScript nos fluxos examinados.
 

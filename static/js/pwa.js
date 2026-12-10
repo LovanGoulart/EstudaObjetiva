@@ -61,7 +61,7 @@
   function closeSidebar() {
     $('#sidebar')?.classList.remove('open');
     if ($('#sidebarBackdrop')) $('#sidebarBackdrop').hidden = true;
-    $('#menuToggle')?.setAttribute('aria-expanded', 'false');
+    $('#mobileMenuToggle')?.setAttribute('aria-expanded', 'false');
   }
   function feedback(message, offerHelp = false) {
     clearTimeout(state.feedbackTimer);

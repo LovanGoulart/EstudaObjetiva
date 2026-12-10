@@ -10,22 +10,20 @@
   <meta name="apple-mobile-web-app-title" content="Foco Concurso">
   <meta name="description" content="Seu espaço de preparação para concursos: questões, explicações, revisão e desempenho.">
   <title>Foco Concurso · Seu próximo passo</title>
-  <link rel="icon" type="image/svg+xml" href="/static/icon.svg?v=1.4.1">
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg?v=1.4.2">
   <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <script src="/static/js/reading.js?v=1.4.1"></script>
-  <script src="/static/js/theme.js?v=1.4.1"></script>
-  <link rel="stylesheet" href="/static/css/style.css?v=1.4.1">
-  <link rel="stylesheet" href="/static/css/pwa.css?v=1.4.1">
-  <link rel="stylesheet" href="/static/css/reading.css?v=1.4.1">
-  <link rel="stylesheet" href="/static/css/reading-controls.css?v=1.4.1">
-  <link rel="stylesheet" href="/static/css/header.css?v=1.4.1">
-  <link rel="stylesheet" href="/static/css/concurso.css?v=1.4.1">
-  <link rel="stylesheet" href="/static/css/highlighter.css?v=1.4.1">
-  <link rel="stylesheet" href="/static/css/theme.css?v=1.4.1">
-  <script src="/static/js/pwa.js?v=1.4.1" defer></script>
-  <script src="/static/js/app.js?v=1.4.1" defer></script>
-  <script src="/static/js/highlighter.js?v=1.4.1" defer></script>
+  <script src="/static/js/theme.js?v=1.4.2"></script>
+  <link rel="stylesheet" href="/static/css/style.css?v=1.4.2">
+  <link rel="stylesheet" href="/static/css/pwa.css?v=1.4.2">
+  <link rel="stylesheet" href="/static/css/reading.css?v=1.4.2">
+  <link rel="stylesheet" href="/static/css/header.css?v=1.4.2">
+  <link rel="stylesheet" href="/static/css/concurso.css?v=1.4.2">
+  <link rel="stylesheet" href="/static/css/highlighter.css?v=1.4.2">
+  <link rel="stylesheet" href="/static/css/theme.css?v=1.4.2">
+  <script src="/static/js/pwa.js?v=1.4.2" defer></script>
+  <script src="/static/js/app.js?v=1.4.2" defer></script>
+  <script src="/static/js/highlighter.js?v=1.4.2" defer></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Pular para o conteúdo</a>
@@ -41,13 +39,13 @@
       <div class="sidebar-note"><span class="tiny-tag">UM PASSO POR DIA</span><p>Entenda o erro.<br>Fortaleça o aprendizado.</p><div class="note-line"></div></div>
       <button class="sidebar-settings pwa-menu-button" id="pwaMenuButton" data-pwa-action="primary" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M10 18h4M9 6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span id="pwaMenuLabel">Instalar aplicativo</span></button>
       <button class="sidebar-settings" data-route="perfil" type="button"><span aria-hidden="true">⚙</span> Preferências</button>
-      <p class="sidebar-version">Edição de estudos · 1.4.1</p>
+      <p class="sidebar-version">Edição de estudos · 1.4.2</p>
     </div>
   </aside>
   <div class="app-shell">
     <div id="stickyHeader" class="sticky-header">
     <header class="topbar">
-      <div class="topbar-left"><button class="icon-button menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span class="breadcrumb" id="breadcrumb">Visão geral</span></div>
+      <div class="topbar-left"><span class="breadcrumb" id="breadcrumb">Visão geral</span></div>
       <div class="topbar-actions">
         <button class="global-search" id="globalSearch" type="button" aria-label="Buscar um conceito"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Buscar um conceito</span></button>
         <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ativar modo noite" title="Ativar modo noite" aria-pressed="false"><svg id="themeToggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeToggleLabel">Dia</span></button>
@@ -55,14 +53,6 @@
         <button class="account-button" id="accountButton" type="button">Entrar</button>
       </div>
     </header>
-    <section id="readingToolbar" class="reading-toolbar" aria-labelledby="readingTextLabel">
-      <span id="readingTextLabel" class="reading-toolbar-label">Tamanho do texto</span>
-      <div class="reading-size-controls" role="group" aria-label="Ajustar tamanho do texto">
-        <button id="readingDecrease" class="reading-size-button" type="button" aria-label="Diminuir tamanho do texto" title="Diminuir tamanho do texto" disabled>A−</button>
-        <output id="readingSizeValue" class="reading-size-value" for="readingDecrease readingIncrease" aria-live="polite" aria-atomic="true">Normal</output>
-        <button id="readingIncrease" class="reading-size-button" type="button" aria-label="Aumentar tamanho do texto" title="Aumentar tamanho do texto">A+</button>
-      </div>
-    </section>
     </div>
     <section id="pwaBanner" class="pwa-banner" aria-labelledby="pwaBannerTitle" hidden>
       <div class="pwa-banner-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M10 18h4M9 6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>

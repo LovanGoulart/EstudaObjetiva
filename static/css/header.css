@@ -1,4 +1,4 @@
-/* Navegação e leitura ficam disponíveis sem sair da questão. */
+/* Cabeçalho fixo, com ações compactas e acesso ao menu pelo rodapé no celular. */
 :root{--app-header-height:0px;scroll-padding-top:calc(var(--app-header-height) + .75rem)}
 .sticky-header{
   position:sticky;
@@ -16,10 +16,7 @@
   padding-top:.5rem;
   padding-bottom:.5rem;
   background:transparent;
-}
-.sticky-header .reading-toolbar{
-  margin:0 auto;
-  padding:.45rem 0 .6rem;
+  border-bottom:0;
 }
 .theme-toggle{
   display:inline-flex;
@@ -42,8 +39,24 @@
 .theme-toggle:hover{border-color:var(--accent);background:#e1ecff}
 .theme-toggle svg{width:20px;height:20px;flex:none}
 .theme-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-:root .sticky-header .global-search{min-width:44px;min-height:44px}
+:root .sticky-header .topbar-actions .global-search{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 :root .sticky-header .topbar-actions{max-width:100%;min-width:0}
+:root .sticky-header .account-button{
+  width:max-content;
+  min-width:44px;
+  max-width:12rem;
+  flex:none;
+  justify-content:center;
+  white-space:nowrap;
+}
+:root .sticky-header .account-name{
+  min-width:0;
+  max-width:13ch;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  overflow-wrap:normal;
+}
 #main,.question-card,.question-statement,#answerFeedback,.context-box,
 #glossarySearch{scroll-margin-top:.75rem}
 .dialog [id]{scroll-margin-top:.5rem}
@@ -52,7 +65,11 @@
   :root .sticky-header .global-search span{display:none}
   :root .sticky-header .global-search{padding:.5rem}
 }
-@media(min-width:801px) and (max-width:1024px){
+@media(max-width:1024px){
+  :root .sticky-header .topbar{
+    display:block;
+    min-height:3.75rem;
+  }
   :root .sticky-header .topbar-left{display:none}
   :root .sticky-header .topbar-actions{
     display:grid;
@@ -62,26 +79,14 @@
   }
   :root .sticky-header .global-search{grid-column:1;grid-row:1}
   .sticky-header .theme-toggle{grid-column:2;grid-row:1}
-  :root .sticky-header .account-button{grid-column:3;grid-row:1;justify-self:end;min-width:0;max-width:100%}
-  :root .sticky-header .live-sim{grid-column:1/-1;grid-row:2;justify-self:end}
+  :root .sticky-header .account-button{grid-column:3;grid-row:1;justify-self:end;max-width:min(100%,10.5rem)}
+  :root .sticky-header .live-sim{grid-column:1/-1;grid-row:2;justify-self:end;max-width:100%}
 }
 @media(max-width:800px){
-  :root .sticky-header .topbar{
-    display:grid;
-    grid-template-columns:44px minmax(0,1fr);
-    gap:.5rem;
-    min-height:3.75rem;
-    align-items:start;
-  }
-  :root .sticky-header .topbar-left{display:flex;gap:0;min-width:0}
-  :root .sticky-header .breadcrumb{display:none}
-  :root .sticky-header .menu-toggle{width:44px;height:44px;min-width:44px;min-height:44px}
   :root .sticky-header .topbar-actions{
-    display:grid;
     grid-template-columns:44px 44px minmax(0,1fr);
     gap:.4rem;
     align-items:center;
-    justify-items:end;
   }
   :root .sticky-header .topbar-actions .global-search{
     display:inline-flex;
@@ -95,20 +100,16 @@
   }
   .sticky-header .theme-toggle{grid-column:2;grid-row:1;width:44px;height:44px;padding:0}
   .sticky-header #themeToggleLabel{display:none}
-  :root .sticky-header .account-button{grid-column:3;grid-row:1;max-width:100%;min-width:0;justify-content:center;padding:.45rem .55rem}
-  :root .sticky-header .account-name{max-width:100%;overflow-wrap:anywhere}
-  :root .sticky-header .live-sim{grid-column:1/-1;grid-row:2;justify-self:end;margin-top:.1rem}
-  .sticky-header .reading-toolbar{padding-top:.3rem;padding-bottom:.4rem}
+  :root .sticky-header .account-button{max-width:min(100%,10rem);padding:.45rem .65rem}
+  :root .sticky-header .account-name{max-width:12ch}
+  :root .sticky-header .live-sim{margin-top:.1rem}
 }
 @media(max-width:520px){
   :root .sticky-header .account-button .avatar{display:none}
-  :root .sticky-header .account-button{width:100%}
-  :root .sticky-header .topbar{padding-left:14px;padding-right:14px}
-  .sticky-header .reading-toolbar{justify-content:center}
+  :root .sticky-header .topbar{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 }
 @media(max-height:450px){
   :root .sticky-header .topbar{min-height:0;padding-top:.25rem;padding-bottom:.25rem}
-  .sticky-header .reading-toolbar{padding-top:.2rem;padding-bottom:.25rem}
 }
 @media print{
   .sticky-header{position:static;box-shadow:none}

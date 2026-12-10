@@ -65,7 +65,7 @@
   ];
   const state = {
     user:null, csrf:'', catalog:{total:0,active:0,review:0,cancelled:0,subjects:[],exams:[],topics:[]}, stats:emptyStats(), glossaryCount:0,
-    route:'inicio', renderId:0, filters:{subject:'',exam:'',topic:'',q:'',mode:'all',status:'active'}, question:null, questionTotal:0, offset:0,
+    route:'inicio', renderId:0, filters:{subject:'',exam:'',topic:'',q:'',mode:'all',status:'active'}, questionQueryDraft:'', question:null, questionTotal:0, offset:0,
     choice:null, feedback:null, questionStarted:0, attemptId:'', loadingAnswer:false, dynamicRemoved:false, questionReq:0,
     glossaryQuery:'',glossaryCategory:'',glossaryCategories:[],glossaryReq:0,glossaryItems:[],glossaryTotal:0,glossaryVisible:60,
     simulation:null, simAnswers:{}, simIndex:0, simResult:null, simSessions:[], simSaving:false, simSaveQueue:Promise.resolve(), simFinishing:false, simAutoFinishAttempted:false,
@@ -102,8 +102,8 @@
   function storageGet(key) {try{return localStorage.getItem(key);}catch(_){return null;}}
   function storageSet(key,value) {try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch(_){/* O aplicativo também funciona sem armazenamento local. */}}
   const simStorageKey = () => `foco:simulado:${state.user?.id || 'visitante'}`;
-  function closeSidebar() {$('#sidebar').classList.remove('open');$('#sidebarBackdrop').hidden=true;$('#menuToggle').setAttribute('aria-expanded','false');}
-  function toggleSidebar() {const open=!$('#sidebar').classList.contains('open');$('#sidebar').classList.toggle('open',open);$('#sidebarBackdrop').hidden=!open;$('#menuToggle').setAttribute('aria-expanded',String(open));}
+  function closeSidebar() {$('#sidebar').classList.remove('open');$('#sidebarBackdrop').hidden=true;$('#mobileMenuToggle')?.setAttribute('aria-expanded','false');}
+  function toggleSidebar() {const open=!$('#sidebar').classList.contains('open');$('#sidebar').classList.toggle('open',open);$('#sidebarBackdrop').hidden=!open;$('#mobileMenuToggle')?.setAttribute('aria-expanded',String(open));}
   function navigate(route) {
     closeSidebar();
     if (location.hash === `#${route}`) renderRoute(); else location.hash=route;
@@ -111,14 +111,15 @@
   function updateShell() {
     $('#desktopNav').innerHTML=routes.map(([key,label,symbol], i)=>`${i===4?'<div class="nav-divider"></div>':''}<button type="button" class="nav-item ${state.route===key?'active':''}" data-route="${key}" ${state.route===key?'aria-current="page"':''}>${icon(symbol)}<span>${label}</span>${key==='questoes'?`<span class="nav-count">${number(state.catalog.total)}</span>`:''}${key==='revisao'&&state.stats.due_count?`<span class="nav-count">${number(state.stats.due_count)}</span>`:''}</button>`).join('');
     const mobile = routes.filter(([key])=>['inicio','questoes','revisao','glossario'].includes(key));
-    $('#mobileNav').innerHTML=mobile.map(([key,label,symbol])=>`<button type="button" data-route="${key}" class="${state.route===key?'active':''}" ${state.route===key?'aria-current="page"':''}>${icon(symbol)}<span>${key==='inicio'?'Início':label}</span></button>`).join('')+`<button type="button" data-action="menu" aria-label="Mais opções">${icon('menu')}<span>Mais</span></button>`;
+    $('#mobileNav').innerHTML=mobile.map(([key,label,symbol])=>`<button type="button" data-route="${key}" class="${state.route===key?'active':''}" ${state.route===key?'aria-current="page"':''}>${icon(symbol)}<span>${key==='inicio'?'Início':label}</span></button>`).join('')+`<button id="mobileMenuToggle" type="button" data-action="menu" aria-label="Mais opções" aria-controls="sidebar" aria-expanded="${$('#sidebar').classList.contains('open')}">${icon('menu')}<span>Mais</span></button>`;
     $('#breadcrumb').textContent=routes.find(([key])=>key===state.route)?.[1] || 'Preferências';
     const account=$('#accountButton');
     if (state.user) {
       const initials=state.user.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
       account.innerHTML=`<span class="avatar">${esc(initials)}</span><span class="account-name">${esc(state.user.name.split(' ')[0])}</span>`;
       account.setAttribute('aria-label',`Preferências de ${state.user.name}`);
-    } else {account.textContent='Entrar';account.setAttribute('aria-label','Entrar na minha conta');}
+      account.title=`Preferências de ${state.user.name}`;
+    } else {account.textContent='Entrar';account.setAttribute('aria-label','Entrar na minha conta');account.title='Entrar na minha conta';}
     document.title=`${routes.find(([key])=>key===state.route)?.[1] || 'Preferências'} · Foco Concurso`;
     updateSimClock();
   }
@@ -168,7 +169,7 @@
   }
   async function renderContest(rid) {
     $('#main').innerHTML=title('Meu concurso','Um roteiro de estudo baseado nos documentos de Novo Cabrais.')+loading('Preparando o roteiro do edital…');
-    const data=await api('/static/data/novo-cabrais.json?v=1.4.1');
+    const data=await api('/static/data/novo-cabrais.json?v=1.4.2');
     if(rid!==state.renderId)return;
     const exam=data.exam, subjects=data.syllabus.subjects;
     const questionCount=exam.subjects.reduce((total,item)=>total+item.questions,0);
@@ -233,16 +234,33 @@
       `<div class="subnav" aria-label="Tipo de questões">${modes.map(([mode,label])=>`<button class="tab-button ${state.filters.mode===mode?'active':''}" type="button" data-action="question-mode" data-mode="${mode}" aria-pressed="${state.filters.mode===mode}">${label}${mode==='due'&&state.stats.due_count?` · ${number(state.stats.due_count)}`:''}</button>`).join('')}</div>`+questionFilters()+
       (review&&state.filters.mode==='due'?'<div class="notice">'+icon('info')+'<p>A revisão programada reapresenta questões no momento definido pelo seu histórico. Acertos aumentam o intervalo; erros pedem uma nova revisão mais cedo.</p></div>':'')+
       `<div id="questionViewport">${loading('Buscando questões…')}</div>`;
-    $('#filterForm').addEventListener('submit',event=>{event.preventDefault();readFilters();state.offset=0;loadQuestion(state.renderId);});
-    $('#filterSubject').addEventListener('change',()=>{
-      const subject=$('#filterSubject').value;$('#filterTopic').innerHTML=selectOptions((state.catalog.topics||[]).filter(t=>!subject||t.subject===subject),'','Todos os assuntos');
+    const form=$('#filterForm'),search=$('#filterSearch');
+    search.value=state.questionQueryDraft;
+    search.addEventListener('input',()=>{state.questionQueryDraft=search.value;});
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      state.filters.q=search.value.trim();
+      state.questionQueryDraft=state.filters.q;
+      search.value=state.questionQueryDraft;
+      applyQuestionFilters();
+    });
+    $('#filterSubject').addEventListener('change',event=>{
+      const subject=event.target.value;
+      state.filters.subject=subject;state.filters.topic='';
+      $('#filterTopic').innerHTML=selectOptions((state.catalog.topics||[]).filter(t=>!subject||t.subject===subject),'','Todos os assuntos');
+      applyQuestionFilters();
+    });
+    for(const selector of ['#filterExam','#filterTopic'])$(selector).addEventListener('change',event=>{
+      state.filters[event.target.name]=event.target.value;
+      applyQuestionFilters();
+    });
+    $('[name="include_review"]',form).addEventListener('change',event=>{
+      state.filters.status=event.target.checked?'all':'active';
+      applyQuestionFilters();
     });
     await loadQuestion(rid);
   }
-  function readFilters() {
-    const form=$('#filterForm');if(!form)return;
-    const values=Object.fromEntries(new FormData(form));Object.assign(state.filters,{subject:values.subject||'',exam:values.exam||'',topic:values.topic||'',q:values.q?.trim()||'',status:values.include_review?'all':'active'});
-  }
+  function applyQuestionFilters() {state.offset=0;loadQuestion(state.renderId);}
   async function loadQuestion(rid=state.renderId) {
     const viewport=$('#questionViewport');if(!viewport)return;
     const questionRequest=++state.questionReq;
@@ -324,9 +342,9 @@
     if(!state.question||!requireUser())return;
     const id=state.question.id;try{const result=await api('/api/favorites',{method:'POST',body:{question_id:id}});if(state.question?.id===id){state.question.favorite=result.favorite;const b=$('.favorite-button');if(b){b.classList.toggle('active',result.favorite);b.setAttribute('aria-pressed',String(result.favorite));b.setAttribute('aria-label',result.favorite?'Remover dos favoritos':'Adicionar aos favoritos');}toast(result.favorite?'Questão adicionada às favoritas.':'Questão removida das favoritas.');}}catch(error){toast(error.message,true);}
   }
-  function resetFilters(mode='all') {state.filters={subject:'',exam:'',topic:'',q:'',mode,status:'active'};state.offset=0;}
+  function resetFilters(mode='all') {state.filters={subject:'',exam:'',topic:'',q:'',mode,status:'active'};state.questionQueryDraft='';state.offset=0;}
   async function openQuestion(id) {
-    try{const q=await api(`/api/questions/${encodeURIComponent(id)}`);resetFilters();state.filters.exam=q.exam;state.filters.subject=q.subject;state.filters.q=q.statement.slice(0,70);navigate('questoes');}catch(error){toast(error.message,true);}
+    try{const q=await api(`/api/questions/${encodeURIComponent(id)}`);resetFilters();state.filters.exam=q.exam;state.filters.subject=q.subject;state.filters.q=q.statement.slice(0,70);state.questionQueryDraft=state.filters.q;navigate('questoes');}catch(error){toast(error.message,true);}
   }
 
   function glossaryCard(item) {
@@ -542,7 +560,7 @@
     else if(action==='start-study'){resetFilters();navigate('questoes');}
     else if(action==='study-subject'){resetFilters();state.filters.subject=trigger.dataset.subject;navigate('questoes');}
     else if(action==='study-topic'){resetFilters();state.filters.subject=trigger.dataset.subject;state.filters.topic=trigger.dataset.topic;navigate('questoes');}
-    else if(action==='question-mode'){readFilters();state.filters.mode=trigger.dataset.mode;state.offset=0;renderRoute();}
+    else if(action==='question-mode'){state.filters.mode=trigger.dataset.mode;state.offset=0;renderRoute();}
     else if(action==='clear-filters'){resetFilters();navigate('questoes');}
     else if(action==='reload-question')loadQuestion();
     else if(action==='previous-question'){state.offset=Math.max(0,state.offset-1);loadQuestion();}
@@ -565,7 +583,6 @@
     else if(action==='new-simulation'){state.simResult=null;state.simulation=null;state.simAnswers={};renderSimulations(state.renderId);}
   }
   document.addEventListener('click',handleAction);
-  $('#menuToggle').addEventListener('click',toggleSidebar);
   $('#sidebarBackdrop').addEventListener('click',closeSidebar);
   $('#accountButton').addEventListener('click',()=>state.user?navigate('perfil'):showAuth('login'));
   $('#activeSimulation').addEventListener('click',()=>navigate('simulados'));
