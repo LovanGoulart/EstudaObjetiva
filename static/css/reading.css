@@ -38,8 +38,18 @@
 :root .brand-secondary{font-size:var(--reading-small);letter-spacing:.12em}
 :root .nav-item,:root .sidebar-settings{font-size:var(--reading-control);line-height:1.45;min-height:44px}
 :root .nav-item span{min-width:0;overflow-wrap:anywhere}
-:root .nav-item .nav-count{font-size:.875rem;line-height:1.5}
+:root .nav-item .nav-count{font-size:.875rem;line-height:1.5;flex:none;white-space:nowrap;overflow-wrap:normal}
 :root .sidebar{padding-bottom:max(1.25rem,env(safe-area-inset-bottom))}
+
+/* A largura acompanha as letras; a área segura lateral permanece no body (PWA). */
+@media(min-width:801px){
+  :root{--reading-sidebar-width:14.9375rem}
+  :root .sidebar{width:var(--reading-sidebar-width)}
+  :root .app-shell{margin-left:var(--reading-sidebar-width)}
+}
+@media(min-width:801px) and (max-width:1200px){
+  :root{--reading-sidebar-width:13.4375rem}
+}
 
 /* Botões e campos crescem junto com o texto. */
 :root :is(.btn,.btn-small,.hero-actions .btn,.filter-row .btn,

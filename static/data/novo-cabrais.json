@@ -1,0 +1,742 @@
+{
+  "schema_version": 1,
+  "locale": "pt-BR",
+  "timezone": "America/Sao_Paulo",
+  "documents": [
+    {
+      "id": "E",
+      "filename": "edital novo cabrais(1).pdf",
+      "title": "Concurso Público nº 01/2026 — Edital nº 01/2026, Abertura das Inscrições",
+      "issued_date": "2026-10-15",
+      "issued_date_source_pages": [
+        23
+      ],
+      "publication_date_as_scheduled": "2026-10-16",
+      "publication_date_source_pages": [
+        40
+      ],
+      "physical_pages": 41,
+      "notes": "O corpo e anexos têm páginas impressas 1–40; página física 41 é verificação de assinaturas."
+    },
+    {
+      "id": "H",
+      "filename": "candidatos concurso novo cabrais(1).pdf",
+      "title": "Concurso Público nº 01/2026 — Edital nº 02/2026, Homologação preliminar das inscrições",
+      "issued_date": "2026-12-02",
+      "issued_date_source_pages": [
+        1
+      ],
+      "physical_pages": 15,
+      "status": "preliminar",
+      "notes": "Não é resultado de prova nem classificação; cada anexo reinicia a paginação impressa."
+    }
+  ],
+  "contest": {
+    "municipality": "Novo Cabrais",
+    "state": "RS",
+    "number": "01/2026",
+    "organizer": "Objetiva Instituto de Desenvolvimento e Inovação — Instituto Objetiva",
+    "job": "Técnico em Informática",
+    "regime": "estatutário",
+    "source": {
+      "document": "E",
+      "physical_pdf_pages": [
+        1,
+        3
+      ]
+    },
+    "official_channels": [
+      "https://www.novocabrais.rs.gov.br",
+      "https://www.objetivas.com.br"
+    ]
+  },
+  "exam": {
+    "stages_for_this_job": [
+      "Prova objetiva eliminatória e classificatória"
+    ],
+    "questions_total": 40,
+    "max_points": 100,
+    "minimum_points": 60,
+    "must_score_in_every_subject": true,
+    "minimum_correct_per_subject_derived": 1,
+    "max_alternatives_per_question": 4,
+    "correct_alternatives_per_question": 1,
+    "duration_minutes": 180,
+    "duration_includes_answer_sheet": true,
+    "subjects": [
+      {
+        "id": "lingua-portuguesa",
+        "title": "Língua Portuguesa",
+        "questions": 10,
+        "points_per_correct": 2,
+        "max_points": 20
+      },
+      {
+        "id": "matematica",
+        "title": "Matemática",
+        "questions": 8,
+        "points_per_correct": 2,
+        "max_points": 16
+      },
+      {
+        "id": "conhecimentos-gerais",
+        "title": "Conhecimentos Gerais",
+        "questions": 6,
+        "points_per_correct": 2,
+        "max_points": 12
+      },
+      {
+        "id": "legislacao",
+        "title": "Legislação",
+        "questions": 6,
+        "points_per_correct": 2,
+        "max_points": 12
+      },
+      {
+        "id": "conhecimentos-especificos",
+        "title": "Conhecimentos Específicos",
+        "questions": 10,
+        "points_per_correct": 4,
+        "max_points": 40
+      }
+    ],
+    "score_formula": "2 * (acertos_portugues + acertos_matematica + acertos_gerais + acertos_legislacao) + 4 * acertos_especificos",
+    "passing_rule": "nota >= 60 E pelo menos um acerto em cada uma das cinco disciplinas",
+    "warning": "O mínimo é pontuação ponderada, não percentual simples de acertos; atendê-lo não garante classificação, convocação ou nomeação.",
+    "source": {
+      "document": "E",
+      "physical_pdf_pages": [
+        1,
+        13,
+        14
+      ],
+      "sections": [
+        "1.2",
+        "6.2.1",
+        "Tabela B",
+        "6.2.2",
+        "6.2.9"
+      ]
+    }
+  },
+  "schedule": {
+    "status": "Previsões do edital de abertura; confirmar atos oficiais posteriores.",
+    "timezone": "America/Sao_Paulo",
+    "source": {
+      "document": "E",
+      "physical_pdf_pages": [
+        10,
+        40
+      ],
+      "sections": [
+        "6.1.1",
+        "Anexo IV"
+      ]
+    },
+    "confirmation_rule": "Datas previstas não possuem caráter vinculativo até publicação do ato oficial de convocação.",
+    "events": [
+      {
+        "id": "homologacao-preliminar",
+        "date": "2026-12-02",
+        "label": "Homologação preliminar das inscrições",
+        "status": "ato_enviado",
+        "source": {
+          "document": "H",
+          "physical_pdf_pages": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "recursos-inscricoes",
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-07",
+        "label": "Recursos da homologação preliminar",
+        "status": "prazo_indicado_no_ato_enviado",
+        "source": {
+          "document": "H",
+          "physical_pdf_pages": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "convocacao",
+        "date": "2026-12-18",
+        "label": "Homologação definitiva e convocação para a objetiva, com data, local e horário",
+        "status": "previsto"
+      },
+      {
+        "id": "prova-objetiva",
+        "date": "2027-01-10",
+        "label": "Prova objetiva",
+        "status": "previsto",
+        "location": null,
+        "start_time": null
+      },
+      {
+        "id": "gabarito-preliminar",
+        "date": "2027-01-11",
+        "from_time": "14:00",
+        "label": "Gabarito preliminar",
+        "status": "previsto"
+      },
+      {
+        "id": "recursos-gabarito",
+        "start_date": "2027-01-12",
+        "end_date": "2027-01-14",
+        "label": "Recursos e vista online da prova padrão",
+        "status": "previsto"
+      },
+      {
+        "id": "resultado-preliminar-objetiva",
+        "date": "2027-01-26",
+        "label": "Gabarito definitivo e resultado preliminar da objetiva",
+        "status": "previsto"
+      },
+      {
+        "id": "recursos-resultado",
+        "start_date": "2027-01-27",
+        "end_date": "2027-01-29",
+        "label": "Recursos e vista digitalizada do cartão-resposta",
+        "status": "previsto"
+      },
+      {
+        "id": "resultado-definitivo-objetiva",
+        "date": "2027-02-05",
+        "label": "Resultado definitivo da objetiva",
+        "status": "previsto"
+      },
+      {
+        "id": "classificacao-final",
+        "date": null,
+        "label": "Classificação final",
+        "status": "a_definir"
+      },
+      {
+        "id": "homologacao-final",
+        "date": null,
+        "label": "Homologação final",
+        "status": "a_definir"
+      }
+    ]
+  },
+  "syllabus": {
+    "source": {
+      "document": "E",
+      "physical_pdf_pages": [
+        29,
+        30,
+        31,
+        39,
+        40
+      ],
+      "annex": "III"
+    },
+    "general_notes": [
+      "Programas em Português-BR e configuração padrão, salvo informação diferente na questão.",
+      "Para normas legais, considerar alterações em vigor até publicação do edital e integralidade da norma quando não houver artigos especificados.",
+      "Não houve consulta ao texto vigente das leis; os nomes e recortes são os exigidos pelo edital."
+    ],
+    "municipal_legislation_link_suggested_by_edital": "https://cespro.com.br/visualizarLegislacao.php?cdMunicipio=7706",
+    "subjects": [
+      {
+        "id": "lingua-portuguesa",
+        "title": "Língua Portuguesa",
+        "questions": 10,
+        "points_per_correct": 2,
+        "max_points": 20,
+        "points_share_percent": 20,
+        "topics": [
+          {
+            "id": "lingua-portuguesa-1",
+            "title": "Textos",
+            "summary": "leitura, compreensão, interpretação, vocabulário contextual, reorganização de orações/períodos, coesão, coerência, tipos e gêneros.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29
+              ]
+            }
+          },
+          {
+            "id": "lingua-portuguesa-2",
+            "title": "Fono-ortografia",
+            "summary": "fonemas/grafemas, estrutura/divisão/classificação silábica e processos fonológicos.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29
+              ]
+            }
+          },
+          {
+            "id": "lingua-portuguesa-3",
+            "title": "Morfossintaxe",
+            "summary": "classes e formação de palavras, flexões nominal/verbal, concordância, regência e relação entre classes e funções sintáticas.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29
+              ]
+            }
+          },
+          {
+            "id": "lingua-portuguesa-4",
+            "title": "Sintaxe",
+            "summary": "funções sintáticas, período simples/composto, coordenação/subordinação, análise sintática, crase e colocação pronominal.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29
+              ]
+            }
+          },
+          {
+            "id": "lingua-portuguesa-5",
+            "title": "Semântica",
+            "summary": "sinonímia, antonímia, polissemia, homônimos/parônimos, denotação/conotação, figuras de linguagem e efeitos de sentido.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29
+              ]
+            }
+          },
+          {
+            "id": "lingua-portuguesa-6",
+            "title": "Variação linguística",
+            "summary": "variedades regionais, sociais, históricas e situacionais; norma-padrão e usos sociais.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29
+              ]
+            }
+          },
+          {
+            "id": "lingua-portuguesa-7",
+            "title": "Elementos notacionais da escrita",
+            "summary": "ortografia, acentuação, pontuação e recursos gráficos/estilísticos.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29
+              ]
+            }
+          }
+        ],
+        "source": {
+          "document": "E",
+          "physical_pdf_pages": [
+            29
+          ]
+        }
+      },
+      {
+        "id": "matematica",
+        "title": "Matemática",
+        "questions": 8,
+        "points_per_correct": 2,
+        "max_points": 16,
+        "points_share_percent": 16,
+        "topics": [
+          {
+            "id": "matematica-1",
+            "title": "Números e conjuntos",
+            "summary": "conjuntos e operações, sistemas de numeração, conjuntos numéricos, expressões, desigualdades/valor absoluto, divisibilidade/MDC/MMC, fatoração/produtos notáveis, notação científica, razões/proporções/regra de três, porcentagens, PA/PG/séries e análise combinatória.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29,
+                30
+              ]
+            }
+          },
+          {
+            "id": "matematica-2",
+            "title": "Álgebra e funções",
+            "summary": "expressões/polinômios/frações algébricas, equações e inequações de 1º/2º graus e equações polinomiais de grau superior, sistemas lineares/matrizes/determinantes, funções afins/quadráticas/polinomiais/racionais/exponenciais/logarítmicas/trigonométricas, logaritmos e gráficos.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29,
+                30
+              ]
+            }
+          },
+          {
+            "id": "matematica-3",
+            "title": "Geometria e medidas",
+            "summary": "geometria plana/espacial/analítica, áreas/volumes/ângulos, semelhança/Tales/Pitágoras, trigonometria, escalas, transformações e conversão de unidades.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29,
+                30
+              ]
+            }
+          },
+          {
+            "id": "matematica-4",
+            "title": "Matemática financeira",
+            "summary": "moeda brasileira, compra/venda, juros simples/compostos, descontos/lucro/perda/taxas, inflação, amortizações, financiamentos e aplicações.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29,
+                30
+              ]
+            }
+          },
+          {
+            "id": "matematica-5",
+            "title": "Probabilidade e estatística",
+            "summary": "representação/análise de dados, variáveis, frequência/intervalos de classe, média/moda/mediana, amplitude/variância/desvio padrão, probabilidades simples/composta/condicional e noções das distribuições binomial/normal.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29,
+                30
+              ]
+            }
+          },
+          {
+            "id": "matematica-6",
+            "title": "Raciocínio lógico e resolução de problemas",
+            "summary": "fundamentos, sequências/séries/padrões/analogias/relações/classificações e problemas matemáticos em contextos diversos.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                29,
+                30
+              ]
+            }
+          }
+        ],
+        "source": {
+          "document": "E",
+          "physical_pdf_pages": [
+            29,
+            30
+          ]
+        }
+      },
+      {
+        "id": "conhecimentos-gerais",
+        "title": "Conhecimentos Gerais",
+        "questions": 6,
+        "points_per_correct": 2,
+        "max_points": 12,
+        "points_share_percent": 12,
+        "topics": [
+          {
+            "id": "conhecimentos-gerais-1",
+            "title": "Atualidades e relações históricas",
+            "summary": "segurança, transportes, política, economia, sociedade, educação, saúde, cultura, tecnologia, energia, relações internacionais, meio ambiente, desenvolvimento sustentável e ecologia.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                30,
+                31
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-gerais-2",
+            "title": "Serviço público",
+            "summary": "ética, segurança do trabalho, higiene e organização.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                30,
+                31
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-gerais-3",
+            "title": "Informática básica",
+            "summary": "fundamentos de TI/hardware/software; internet/redes/navegadores/busca/protocolos/downloads/uploads/nuvem; segurança digital e proteção; e-mail; digitalização/conversão de documentos, assinaturas digitais e plataformas de reunião; inteligência artificial no cotidiano profissional; Windows 10 ou superior, Word, Excel e Outlook 2016 ou superior, inclusive Microsoft 365.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                30,
+                31
+              ]
+            }
+          }
+        ],
+        "source": {
+          "document": "E",
+          "physical_pdf_pages": [
+            30,
+            31
+          ]
+        }
+      },
+      {
+        "id": "legislacao",
+        "title": "Legislação",
+        "questions": 6,
+        "points_per_correct": 2,
+        "max_points": 12,
+        "points_share_percent": 12,
+        "topics": [
+          {
+            "id": "legislacao-1",
+            "title": "Constituição Federal: arts. 1º a 69; 76 a 92; 101 e 102; 127 a 129",
+            "summary": "Constituição Federal: arts. 1º a 69; 76 a 92; 101 e 102; 127 a 129.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                31
+              ]
+            }
+          },
+          {
+            "id": "legislacao-2",
+            "title": "Lei Orgânica do Município de Novo Cabrais",
+            "summary": "Lei Orgânica do Município de Novo Cabrais.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                31
+              ]
+            }
+          },
+          {
+            "id": "legislacao-3",
+            "title": "Lei Municipal nº 335-2001, Regime Jurídico dos Servidores Públicos do Município",
+            "summary": "Lei Municipal nº 335-2001, Regime Jurídico dos Servidores Públicos do Município.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                31
+              ]
+            }
+          }
+        ],
+        "source": {
+          "document": "E",
+          "physical_pdf_pages": [
+            31
+          ]
+        }
+      },
+      {
+        "id": "conhecimentos-especificos",
+        "title": "Conhecimentos Específicos",
+        "questions": 10,
+        "points_per_correct": 4,
+        "max_points": 40,
+        "points_share_percent": 40,
+        "topics": [
+          {
+            "id": "conhecimentos-especificos-1",
+            "title": "Hardware e arquitetura",
+            "summary": "componentes, periféricos, processadores, memórias, placas-mãe, armazenamento/interfaces; montagem, configuração, diagnóstico/manutenção e solução de falhas.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                39,
+                40
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-especificos-2",
+            "title": "Sistemas operacionais",
+            "summary": "instalação/configuração/operação/manutenção de Windows e Linux; arquivos; usuários/grupos/permissões/processos/serviços/dispositivos; software/drivers e solução de problemas.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                39,
+                40
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-especificos-3",
+            "title": "Redes",
+            "summary": "modelos OSI/TCP-IP; protocolos TCP/IP; IPv4/IPv6/sub-redes; DNS/DHCP/HTTP/HTTPS; redes locais com e sem fio/equipamentos; instalação/configuração/monitoramento/diagnóstico/manutenção; compartilhamento e acesso remoto.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                39,
+                40
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-especificos-4",
+            "title": "Segurança da informação",
+            "summary": "confidencialidade/integridade/disponibilidade/autenticidade; controle de acesso/autenticação/autorização; backup/recuperação; criptografia/certificados/firewall/antivírus; ameaças/vulnerabilidades/ataques/engenharia social e boas práticas.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                39,
+                40
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-especificos-5",
+            "title": "Banco de dados",
+            "summary": "conceitos/arquitetura/modelo relacional; tabelas/campos/chaves/relacionamentos/integridade/modelagem; SQL de consulta/inclusão/alteração/exclusão; administração/manutenção/backup/recuperação.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                39,
+                40
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-especificos-6",
+            "title": "Programação e desenvolvimento de sistemas",
+            "summary": "lógica/algoritmos/variáveis/tipos/operadores/condições/repetições/funções/estruturas de dados; noções de orientação a objetos; desenvolvimento/documentação/testes/implantação/manutenção; controle de versão.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                39,
+                40
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-especificos-7",
+            "title": "Desenvolvimento Web",
+            "summary": "Internet/Intranet/aplicações Web; Python, HTML, CSS e JavaScript; estrutura/manutenção de páginas/sites; acessibilidade/responsividade/publicação de conteúdo.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                39,
+                40
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-especificos-8",
+            "title": "Software e suporte ao usuário",
+            "summary": "aplicativos/ferramentas de escritório; suporte; diagnóstico de hardware/software/sistemas/redes; instalação/implantação de sistemas; testes/desempenho; licenciamento e uso regular de software.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                39,
+                40
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-especificos-9",
+            "title": "Gestão e infraestrutura de TI",
+            "summary": "armazenamento/cópia de segurança/recuperação, documentação técnica, virtualização e nuvem.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                39,
+                40
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-especificos-10",
+            "title": "Relações humanas no trabalho",
+            "summary": "comunicação/relacionamento/comportamento individual e coletivo; conduta; trabalho em equipe e atendimento ao público.",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                39,
+                40
+              ]
+            }
+          },
+          {
+            "id": "conhecimentos-especificos-11",
+            "title": "Normas legais específicas",
+            "summary": "Lei nº 9.609/1998 (software); Código Penal, Decreto-Lei nº 2.848/1940, arts. 154-A, 154-B, 155 e 171; Lei nº 12.965/2014 (Internet); Lei nº 13.709/2018 (LGPD).",
+            "source": {
+              "document": "E",
+              "physical_pdf_pages": [
+                39,
+                40
+              ]
+            }
+          }
+        ],
+        "source": {
+          "document": "E",
+          "physical_pdf_pages": [
+            39,
+            40
+          ]
+        }
+      }
+    ]
+  },
+  "scope": "Resumo dos dois editais enviados; datas previstas no edital de abertura. Consulte os atos oficiais para atualizações.",
+  "exam_date": "2027-01-10",
+  "summons_date": "2026-12-18",
+  "candidates": {
+    "status": "homologacao_preliminar",
+    "document_date": "2026-12-02",
+    "homologated_count": 20,
+    "homologated_counts_by_physical_pdf_page": {
+      "2": 3,
+      "3": 3,
+      "4": 1,
+      "5": 2,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 2
+    },
+    "homologated_source": {
+      "document": "H",
+      "physical_pdf_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "annex": "I"
+    },
+    "not_processed_count": 10,
+    "not_processed_counts_by_physical_pdf_page": {
+      "10": 1,
+      "11": 2,
+      "12": 7
+    },
+    "not_processed_source": {
+      "document": "H",
+      "physical_pdf_pages": [
+        10,
+        11,
+        12
+      ],
+      "annex": "II"
+    }
+  },
+  "sources": [
+    {
+      "id": "objetiva",
+      "title": "Página do concurso na Objetiva",
+      "url": "https://objetivas.selecao.net.br/informacoes/2628/"
+    },
+    {
+      "id": "prefeitura",
+      "title": "Publicações da Prefeitura",
+      "url": "https://novocabrais.rs.gov.br/concurso/detalhe/146/pconcurso-publico-n-01-2026p/"
+    },
+    {
+      "id": "edital",
+      "title": "Edital de abertura em PDF",
+      "url": "https://www.novocabrais.rs.gov.br/public/admin/globalarq/concurso/arquivo/0acd8963fddb1bd08e230bce4d72e480.pdf"
+    }
+  ]
+}

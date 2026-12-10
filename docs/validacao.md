@@ -91,6 +91,47 @@ Foram aprovadas **258 verificações de interface**, incluindo **118 cenários d
 
 Esta revisão foi concentrada na apresentação e no estado da interface. Os testes de backend da versão 1.2 permanecem descritos acima; não houve alteração das regras de autenticação, correção ou pontuação na versão 1.3.
 
+## Atualização 1.4: cabeçalho, tema e roteiro do concurso
+
+A suíte de backend foi executada novamente e os **19 testes passaram**. As regras de autenticação, correção, ranking e banco de questões não foram modificadas. Os sete arquivos de questões e glossário foram comparados byte a byte com o pacote anterior e permaneceram idênticos.
+
+### Cabeçalho e tamanho de texto
+
+**244 verificações aprovadas** em Chromium, sem erros de JavaScript. A matriz usou larguras 320, 390, 768, 801, 844, 1024 e 1440 pixels, com os três tamanhos de fonte e cenários com e sem cronômetro. A orientação horizontal de 844 × 390 pixels também foi conferida.
+
+O cabeçalho permaneceu no topo; a altura medida acompanhou o layout; os controles ficaram visíveis, na ordem lupa → tema → conta, sem transbordamento horizontal. A largura do menu lateral passou a acompanhar o tamanho da fonte, mantendo “Questões” e “313” inteiros. A preferência de tema foi restaurada após recarregar, sincronizada entre abas e funcionou sem armazenamento local. Sem escolha salva, acompanhou a preferência do sistema.
+
+### Modo noturno
+
+**225 verificações aprovadas**, abrangendo **69 cenários e 6.980 amostras de texto renderizado** em 390 e 1440 pixels, com os tamanhos Confortável e Extra grande. A cobertura incluiu início, questões com acerto/erro, alternativas comentadas, glossário, ranking, perfil, desempenho, simulado, fontes, login, cadastro, diálogos, instruções PWA, página offline e roteiro de Novo Cabrais.
+
+As amostras inspecionadas não apresentaram falhas no critério de contraste adotado para texto normal; o menor valor medido foi **4,84:1**, no botão principal em hover. Não houve cortes laterais ou erros de JavaScript. Essa aferição de amostras não constitui certificação formal de acessibilidade de toda a aplicação.
+
+### Roteiro de Novo Cabrais
+
+**37 verificações aprovadas**, incluindo **24 cenários de layout**: quatro larguras (320, 390, 768, 1440), três fontes e dois temas. As cinco matérias foram abertas para verificar também os textos longos. Os quatro atalhos de treino aplicaram os filtros corretos do banco; a legislação aponta para a consulta indicada pelo edital. As contagens, somas de questões/pontos e regras foram confrontadas com os documentos enviados.
+
+Foram inspecionadas visualmente as páginas do edital referentes ao cargo, à pontuação, aos programas e ao cronograma, além de todas as páginas da relação de inscrições. Os detalhes e referências de páginas estão em `concurso_novo_cabrais.md`. Não foram adicionados nomes ou inscrições ao aplicativo.
+
+### Marca-texto por gesto e seleção
+
+**29 verificações aprovadas**, sem erros de JavaScript. Os gestos foram enviados ao Chromium por eventos de toque do protocolo de depuração; não se tratou apenas de disparar handlers JavaScript. Os alvos foram conferidos no ponto de toque para que o teste não atingisse o cabeçalho fixo.
+
+- Deslizar para a direita marcou o trecho; para a esquerda apagou somente o intervalo atravessado, inclusive dividindo uma marcação em duas partes.
+- O texto original permaneceu idêntico. Um gesto sobre a alternativa não a selecionou; o toque comum continuou escolhendo a resposta.
+- O arraste vertical rolou a página sem pintar o texto.
+- Trocar fonte ou tema e limpar marcações preservou a alternativa escolhida.
+- Recarregar, visitar outra questão e voltar restaurou os trechos corretos. Contas e visitante ficaram separados.
+- Seleção e apagamento parcial no computador, correção que recria o cartão, comentário, simulado em andamento e armazenamento bloqueado foram verificados.
+
+As capturas do marca-texto no computador e no modo noturno móvel foram inspecionadas. Os testes de gesto usaram emulação de toque no navegador, não aparelhos Android/iPhone físicos. As instruções de uso e de armazenamento estão em `marca-texto.md`.
+
+### Integração e PWA
+
+**15 verificações adicionais aprovadas**, sem erros de JavaScript: cache público da versão 1.4 com 19 recursos, presença dos novos scripts/estilos, ausência de respostas da API e de cópia congelada do cronograma no cache, preservação do marca-texto ao alterar tema/fonte, restauração após recarregar, posição do texto abaixo do cabeçalho, guia com menu redimensionado e reconexão após a página offline.
+
+A página offline respeitou o tema noturno e o tamanho Extra grande. O amarelo neon do marca-texto manteve texto escuro nos dois temas. Capturas finais do guia no computador/celular e de questão marcada foram inspecionadas visualmente.
+
 ## Escopo da validação
 
 Os testes usam contas e bancos temporários, excluídos do pacote de entrega. Não houve publicação na conta de hospedagem do usuário, teste nativo em Windows, certificação formal de acessibilidade ou teste de carga para milhares de pessoas. O iniciador do Windows e o roteiro de PythonAnywhere foram preparados com o projeto; o funcionamento real na hospedagem depende da configuração e dos recursos da conta utilizada.

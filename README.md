@@ -2,7 +2,7 @@
 
 Sistema de estudo em **Python, Flask, SQLite, HTML, CSS e JavaScript**, com questões transcritas dos cadernos enviados da banca Objetiva. Não exige assinatura, chave de API, serviço de IA, Node.js ou etapa de compilação para funcionar.
 
-## Versão 1.3 — letras maiores e ajuste de leitura
+## Versão 1.4 — menu fixo, dia/noite e marca-texto
 
 A interface usa azul-marinho na estrutura, azul nas ações e fundos azuis claros. Questões, revisão, simulados, resultados, ranking, glossário, fontes, preferências e janelas de cadastro/consulta se adaptam à largura disponível. No celular, o ranking se transforma em cartões, os campos têm fontes maiores e os controles oferecem espaço para toque.
 
@@ -12,11 +12,42 @@ Datas completas aparecem em **dd/mm/aaaa**, horários no formato de **24 horas**
 
 O sistema abre com letras maiores em enunciados, alternativas, explicações, menus e formulários. A leitura principal ganhou mais espaço entre as linhas, e os textos de apoio usam maior contraste.
 
-No alto da página, use **A−** e **A+** para escolher entre **Confortável**, **Grande** e **Extra grande**. O tamanho Confortável já é ampliado em relação às versões anteriores. A preferência é aplicada às telas do sistema e lembrada neste navegador ou instalação do aplicativo, quando o armazenamento está disponível. Alterar o tamanho não recarrega a página, não desmarca alternativas e não envia respostas.
+No alto da página, use **A−** e **A+** para escolher entre **Confortável**, **Grande** e **Extra grande**. O menu superior e esses controles permanecem visíveis durante a rolagem. O tamanho Confortável já é ampliado em relação às versões anteriores. A preferência é aplicada às telas do sistema e lembrada neste navegador ou instalação do aplicativo, quando o armazenamento está disponível. Alterar o tamanho não recarrega a página, não desmarca alternativas e não envia respostas.
 
 Com o tamanho padrão de fonte do navegador, os enunciados e alternativas usam **20 px**, **22,5 px** ou **25 px**, respectivamente. Os textos de apoio, menus e campos também aumentam. Em telas estreitas, os atalhos do rodapé se distribuem em mais de uma linha para manter os nomes inteiros.
 
 Os controles do navegador para zoom continuam disponíveis. Em aparelhos ou navegadores diferentes, escolha novamente o tamanho que preferir.
+
+### Escolher dia ou noite
+
+O botão com o **sol ou a lua** fica no menu superior, **entre a lupa e a conta do usuário**. Em telas maiores, ele também mostra **Dia** ou **Noite**, indicando o tema atual. Clique ou toque para alternar.
+
+O modo noturno usa fundo azul-marinho, cartões escuros e texto claro. A escolha fica salva neste navegador e acompanha as outras abas do sistema. No primeiro acesso, sem uma escolha salva, o app segue o tema do aparelho. Mudar o tema preserva a questão, a alternativa marcada e o simulado em andamento.
+
+### Usar o marca-texto amarelo neon
+
+Na área de leitura da questão, o **Marca-texto ligado** permite destacar trechos:
+
+- **Celular ou caneta digital:** deslize sobre o trecho **para a direita** para marcar; deslize **para a esquerda** para apagar a parte atravessada.
+- **Computador:** selecione o texto com o mouse ou teclado e use **Marcar seleção** ou **Apagar seleção**.
+- **Limpar marcações:** apaga os destaques da questão atual.
+- Toque em **Marca-texto ligado** para desativar o gesto e voltar à seleção normal de texto.
+
+A rolagem vertical continua disponível. O gesto de marcar uma alternativa não a envia como resposta; para responder, selecione a alternativa e use o botão **Responder**. O marca-texto funciona no enunciado, no texto de apoio, nas alternativas e nos trechos de explicação exibidos na questão.
+
+As marcações são lembradas **neste navegador ou instalação do aplicativo**, separadas por conta e por questão. Elas não são sincronizadas entre aparelhos nem incluídas no backup do banco de respostas. Se você limpar os dados do navegador, esses destaques também serão apagados. Quando o armazenamento estiver bloqueado, a marcação funciona durante a sessão da página.
+
+### Meu concurso — Novo Cabrais
+
+O novo item **Meu concurso** organiza os dois documentos enviados para o cargo **Técnico em Informática**, Concurso 01/2026 de Novo Cabrais/RS:
+
+- Distribuição de **40 questões e 100 pontos** entre as cinco matérias.
+- Regra de aprovação na objetiva: **pelo menos 60 pontos, sem zerar nenhuma matéria**; duração de até **3 horas**, incluindo o cartão-resposta.
+- Resumo do programa por matéria, com acesso às questões de treino disponíveis.
+- Datas sempre identificadas como **previstas no edital**, com links para as publicações oficiais.
+- Contagem de inscrições preliminarmente homologadas, separada das não processadas, sem importar nomes ou criar classificação oficial.
+
+O roteiro destaca que **Conhecimentos Específicos vale 40% da nota**. Ele não transforma os simulados gerais em uma reprodução integral da prova de Novo Cabrais: o banco atual ainda não tem uma categoria própria para a Legislação desse município. A estrutura e as fontes estão detalhadas em `docs/concurso_novo_cabrais.md`.
 
 ### Instalar no celular ou computador
 
@@ -90,6 +121,9 @@ Abra **http://127.0.0.1:8000**. A aplicação usa Waitress como servidor WSGI e 
 - Glossário com **452 conceitos pesquisáveis**, incluindo definições, exemplos, siglas e dicas.
 - Exportação do próprio progresso em JSON e backup completo do banco pelo terminal.
 - Interface para celular e computador, navegação por teclado, rótulos e mensagens acessíveis.
+- Menu superior fixo, controles de letras sempre disponíveis e opção de dia/noite.
+- Marca-texto amarelo neon por gesto no celular ou seleção no computador, com apagamento parcial.
+- Roteiro de Novo Cabrais com programa, pesos, regras da objetiva e fontes oficiais.
 - Aplicativo PWA instalável, convite opcional, orientação para iPhone e atalho para abrir uma instalação existente conforme os recursos do navegador.
 
 ## Primeiro uso sugerido
@@ -189,6 +223,18 @@ Não rode `python app.py` para manter o site do PythonAnywhere no ar: o arquivo 
 
 Referência de configuração: [documentação oficial do PythonAnywhere para Flask](https://help.pythonanywhere.com/pages/Flask/).
 
+### Atualização pelo repositório EstudaObjetiva
+
+Para a instalação identificada em `/home/objetiva/EstudaObjetiva`, depois de colocar os arquivos desta versão na branch do GitHub, execute no Bash:
+
+```bash
+cd /home/objetiva/EstudaObjetiva && git fetch origin && git switch upgrade-novo-sistema-09-12-26 && git pull --ff-only origin upgrade-novo-sistema-09-12-26
+```
+
+Depois clique em **Web → Reload**. O `cd` entra na pasta do repositório e evita o erro `not a git repository`. A entrega em ZIP, por si só, não atualiza o GitHub. Você também pode substituir diretamente os arquivos da instalação, preservando `instance/`, e clicar em Reload. Copie o conteúdo da pasta `foco_concursos/` do ZIP para a raiz do projeto existente, sem criar uma segunda instalação dentro dela.
+
+Se o aplicativo já estiver aberto, termine a atividade e feche todas as abas e janelas do Foco Concurso. Abra novamente para concluir a atualização do PWA. Não é necessário recriar contas nem apagar o banco.
+
 ## Persistência e backup
 
 Nos comandos de manutenção abaixo, use o ambiente virtual do projeto. Para ativá-lo no Prompt de Comando do Windows, execute `.venv\Scripts\activate.bat`; no Linux/macOS, execute `source .venv/bin/activate`. Depois disso, o comando `python` usará as dependências instaladas para este projeto.
@@ -248,6 +294,8 @@ instance/                 Dados locais, criados ao iniciar
 ## Validação e limites operacionais
 
 O projeto inclui testes de correção, tentativas repetidas, concorrência na primeira resposta, autenticação, CSRF, separação entre contas, ranking, revisão, exportação, simulados, expiração e integridade do banco de questões.
+
+Na versão 1.4, os **19 testes de backend passaram novamente**. O cabeçalho, o menu lateral e os controles passaram em **244 verificações**; o modo noturno e suas telas passaram em **225 verificações**, incluindo amostras de contraste do texto renderizado; o roteiro do concurso passou em **37 verificações**, com **24 cenários de layout**. O marca-texto passou em **29 verificações** com gestos de toque emulados no Chromium e seleção no computador. A integração entre preferências, marca-texto e PWA passou em **15 verificações adicionais**. Os detalhes de escopo e limitações estão em `docs/validacao.md`.
 
 Na atualização 1.3, **258 verificações de interface passaram**, incluindo **118 cenários de layout**. Foram conferidos os três tamanhos nas nove telas, a persistência e a sincronização da preferência entre abas, o funcionamento com armazenamento bloqueado, a preservação de questões e simulados e o carregamento dos novos recursos pelo PWA. Nenhum erro de JavaScript foi observado na execução final.
 
