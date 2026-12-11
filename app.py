@@ -99,9 +99,9 @@ def clean_state(state, db):
     current, cat, topic, mode = (state.get(k) for k in ('current','subject','topic','mode'))
     orders = {}
     if isinstance(state.get('orders'),dict):
-        for cat, seq in state['orders'].items():
-            if cat in CATEGORIES and isinstance(seq,list):
-                orders[cat] = list(dict.fromkeys(x for x in seq if isinstance(x,str) and x in ids))
+        for order_cat, seq in state['orders'].items():
+            if order_cat in CATEGORIES and isinstance(seq,list):
+                orders[order_cat] = list(dict.fromkeys(x for x in seq if isinstance(x,str) and x in ids))
     return {'answers':answers, 'history':hist, 'highlights':marks, 'orders':orders,
             'subject':cat if isinstance(cat,str) and cat in CATEGORIES else 'Conhecimentos específicos',
             'mode':mode if isinstance(mode,str) and mode in ('all','pending','wrong','answered','incorrect') else 'all',
@@ -143,8 +143,8 @@ def auth_api(environ, start_response, method, path):
             return reply('200 OK',{'ok':True},[('Set-Cookie',auth.cookie(environ))])
         username = auth.normalize_user(body.get('username'))
         password = body.get('password')
-        if not auth.USER_RE.fullmatch(username) or not auth.password_valid(password):
-            return reply('400 Bad Request',{'erro':'Usuário: 3 a 32 letras sem acento, números, ponto, hífen ou _. Senha: 8 a 128 caracteres.'})
+        if not auth.valid_user(username) or not auth.password_valid(password):
+            return reply('400 Bad Request',{'erro':'Informe um e-mail válido ou um usuário de 3 a 32 caracteres (letras sem acento, números, ponto, hífen ou _). A senha deve ter de 8 a 128 caracteres.'})
         keys = auth.rate_keys(environ,username)
         with connect() as db:
             if auth.is_limited(db, keys):

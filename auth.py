@@ -12,11 +12,24 @@ COOKIE = 'estuda_objetiva_session'
 SESSION_SECONDS = 30 * 24 * 60 * 60
 ITERATIONS = 600_000
 USER_RE = re.compile(r'[a-z0-9_.-]{3,32}\Z')
+EMAIL_LOCAL_RE = re.compile(r"[a-z0-9.!#$%&'*+/=?^_`{|}~-]+\Z")
+EMAIL_LABEL_RE = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z')
 TOKEN_RE = re.compile(r'[0-9a-f]{64}\Z')
 
 
 def normalize_user(value):
     return value.strip().lower() if isinstance(value, str) else ''
+
+
+def valid_user(value):
+    if USER_RE.fullmatch(value):
+        return True
+    if len(value) > 254 or value.count('@') != 1:
+        return False
+    local, domain = value.split('@')
+    return (0 < len(local) <= 64 and bool(EMAIL_LOCAL_RE.fullmatch(local))
+            and not local.startswith('.') and not local.endswith('.') and '..' not in local
+            and '.' in domain and all(EMAIL_LABEL_RE.fullmatch(label) for label in domain.split('.')))
 
 
 def digest(password, salt):
