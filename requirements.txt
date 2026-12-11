@@ -1,4 +1,1 @@
-Flask==3.1.2
-Werkzeug>=3.1.9,<4
-waitress==3.0.2
-tzdata>=2025.2
+# Apenas a biblioteca padrão do Python 3.10 ou superior.

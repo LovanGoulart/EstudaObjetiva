@@ -1,11 +1,9 @@
-.venv/
-venv/
 __pycache__/
 *.pyc
-.pytest_cache/
-instance/
-*.sqlite3
+.venv/
 *.sqlite3-wal
 *.sqlite3-shm
+*.sqlite3-journal
 .env
-backups/
+# Evite publicar em Git o banco com progresso real. O seed JSON permite recriá-lo.
+data/estudos.sqlite3

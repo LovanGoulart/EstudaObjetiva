@@ -1,97 +1,15 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0e2345">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Foco Concurso">
-  <meta name="description" content="Seu espaço de preparação para concursos: questões, explicações, revisão e desempenho.">
-  <title>Foco Concurso · Seu próximo passo</title>
-  <link rel="icon" type="image/svg+xml" href="/static/icon.svg?v=1.4.2">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <script src="/static/js/theme.js?v=1.4.2"></script>
-  <link rel="stylesheet" href="/static/css/style.css?v=1.4.2">
-  <link rel="stylesheet" href="/static/css/pwa.css?v=1.4.2">
-  <link rel="stylesheet" href="/static/css/reading.css?v=1.4.2">
-  <link rel="stylesheet" href="/static/css/header.css?v=1.4.2">
-  <link rel="stylesheet" href="/static/css/concurso.css?v=1.4.2">
-  <link rel="stylesheet" href="/static/css/highlighter.css?v=1.4.2">
-  <link rel="stylesheet" href="/static/css/theme.css?v=1.4.2">
-  <style>
-    /* Menu lateral compacto: sem rolagem e sem os blocos informativos. */
-    @media (max-width: 800px) {
-      #sidebar {
-        height: 100dvh;
-        max-height: 100dvh;
-        overflow: hidden;
-        padding-top: clamp(8px, 2dvh, 20px);
-        padding-bottom: max(8px, env(safe-area-inset-bottom));
-      }
-      #sidebar .brand { padding-bottom: clamp(8px, 2dvh, 18px); }
-      #sidebar .workspace-label { margin-bottom: clamp(4px, 1dvh, 10px); }
-      #sidebar .desktop-nav { gap: clamp(0px, .45dvh, 4px); min-height: 0; }
-      #sidebar .nav-item {
-        min-height: clamp(31px, 5.5dvh, 44px);
-        padding-top: clamp(3px, .8dvh, 8px);
-        padding-bottom: clamp(3px, .8dvh, 8px);
-      }
-      #sidebar .nav-divider { margin-top: clamp(3px, .9dvh, 9px); margin-bottom: clamp(3px, .9dvh, 9px); }
-      #sidebar .sidebar-bottom { margin-top: auto; padding-top: clamp(4px, 1dvh, 10px); }
-      #sidebar .sidebar-settings { min-height: 34px; padding-top: 5px; padding-bottom: 5px; }
-      #sidebar .sidebar-version { margin-top: 4px; }
-    }
-  </style>
-  <script src="/static/js/pwa.js?v=1.4.2" defer></script>
-  <script src="/static/js/app.js?v=1.4.2" defer></script>
-  <script src="/static/js/highlighter.js?v=1.4.2" defer></script>
-</head>
-<body>
-  <a href="#main" class="skip-link">Pular para o conteúdo</a>
-  <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
-  <aside class="sidebar" id="sidebar" aria-label="Menu principal">
-    <a class="brand" href="#inicio" aria-label="Foco Concurso, início">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M9 23V9h15M9 16h10" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/><circle cx="24" cy="23" r="3" fill="currentColor"/></svg></span>
-      <span>foco<span class="brand-secondary">concurso</span></span>
-    </a>
-    <div class="workspace-label">SEU ESPAÇO DE ESTUDOS</div>
-    <nav id="desktopNav" class="desktop-nav"></nav>
-    <div class="sidebar-bottom">
-      <button class="sidebar-settings pwa-menu-button" id="pwaMenuButton" hidden data-pwa-action="primary" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M10 18h4M9 6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span id="pwaMenuLabel">Instalar aplicativo</span></button>
-      <button class="sidebar-settings" data-route="perfil" type="button"><span aria-hidden="true">⚙</span> Preferências</button>
-      <p class="sidebar-version">Edição de estudos · 1.4.2</p>
-    </div>
-  </aside>
-  <div class="app-shell">
-    <div id="stickyHeader" class="sticky-header">
-    <header class="topbar">
-      <div class="topbar-left"><span class="breadcrumb" id="breadcrumb">Visão geral</span></div>
-      <div class="topbar-actions">
-        <button class="global-search" id="globalSearch" type="button" aria-label="Buscar um conceito"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Buscar um conceito</span></button>
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ativar modo noite" title="Ativar modo noite" aria-pressed="false"><svg id="themeToggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeToggleLabel">Dia</span></button>
-        <button id="activeSimulation" class="live-sim" hidden type="button" aria-label="Retomar simulado"></button>
-        <button class="account-button" id="accountButton" type="button">Entrar</button>
-      </div>
-    </header>
-    </div>
-    <section id="pwaBanner" class="pwa-banner" aria-labelledby="pwaBannerTitle" hidden>
-      <div class="pwa-banner-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M10 18h4M9 6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-      <div class="pwa-banner-copy"><h2 id="pwaBannerTitle">Seus estudos, a um toque.</h2><p id="pwaBannerDescription">Instale o Foco Concurso e acesse pelo ícone na tela inicial.</p></div>
-      <div class="pwa-banner-actions"><button class="btn btn-primary" id="pwaBannerAction" data-pwa-action="primary" type="button">Instalar aplicativo</button><button class="btn pwa-later" id="pwaBannerDismiss" data-pwa-action="dismiss" type="button">Agora não</button></div>
-    </section>
-    <div id="pwaFeedback" class="pwa-feedback" role="status" aria-live="polite" hidden></div>
-    <div id="pwaUpdateNotice" class="pwa-update-notice" role="status" hidden><span>Há uma atualização do aplicativo. Ao terminar seus estudos, feche todas as janelas do Foco Concurso e abra novamente.</span><button type="button" data-pwa-action="dismiss-update" aria-label="Ocultar aviso de atualização">×</button></div>
-    <main id="main" tabindex="-1" class="main-content"><div class="initial-loader"><span class="spinner"></span><p>Preparando seu espaço de estudos…</p></div></main>
-    <footer class="app-footer"><span>Foco Concurso</span><span>Estude com intenção. Evolua com constância.</span><button type="button" data-route="fontes">Fontes e critérios</button></footer>
-  </div>
-  <nav id="mobileNav" class="mobile-nav" aria-label="Navegação rápida"></nav>
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <dialog id="authDialog" class="dialog auth-dialog" aria-labelledby="authTitle"></dialog>
-  <dialog id="detailDialog" class="dialog detail-dialog" aria-labelledby="detailTitle"></dialog>
-  <dialog id="pwaDialog" class="dialog pwa-dialog" aria-labelledby="pwaTitle" aria-describedby="pwaIntro"></dialog>
-  <noscript><div class="noscript">Ative o JavaScript do navegador para responder às questões e acompanhar seu progresso.</div></noscript>
-</body>
-</html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#245db2"><meta name="apple-mobile-web-app-capable" content="yes"><title>Questões de concurso | Novo Cabrais</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/static/icons/icon-192.png"><link rel="icon" href="/static/icons/icon-192.png"><link rel="stylesheet" href="/static/css/style.css"></head><body><header><div class="top"><div><div class="brand">Questões de concurso</div><div class="subtitle">Técnico em Informática · Novo Cabrais</div></div><nav class="topnav" aria-label="Menu principal"><button class="tab" id="studyTab" aria-current="page">Questões</button><button class="tab" id="statsTab">Meu desempenho</button><button class="btn install" id="install" hidden>Instalar app</button></nav></div></header>
+<main id="main"><div id="loading" class="panel" role="status">Carregando questões…</div><section id="studyView" aria-label="Estudo" hidden>
+<div class="filters"><div class="filter"><label for="subject">Matéria</label><select id="subject"></select></div><div class="filter"><label for="mode">Mostrar questões</label><select id="mode"><option value="all">Todas</option><option value="pending">Não respondidas</option><option value="wrong">Errei anteriormente</option></select></div></div>
+<div class="topic-filter" id="topicFilter" hidden><span id="topicLabel"></span><button class="text-btn" id="clearTopic">Limpar assunto ×</button></div>
+<div class="status"><div id="progressText"></div><div id="score" aria-live="polite"></div></div><div class="bar" role="progressbar" aria-label="Progresso na seleção" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div>
+<section class="panel" id="panel" aria-label="Questão"><div id="questionArea"><div class="meta" id="meta"></div><div class="question-layout" id="questionLayout"><div class="question-content" id="questionContent"><button class="text-btn reading-button" id="readPassage" hidden>Leia o texto de apoio</button><details class="passage" id="passage" hidden><summary>Texto de apoio</summary><div id="passageText" class="passage-text"></div></details><h1 class="question" id="question" tabindex="-1"></h1><div class="figure-wrap" id="figureWrap" hidden><button class="figure-btn" id="zoomFigure" aria-label="Ampliar figura da questão"><img id="figure" alt=""></button><button class="text-btn" id="zoomLink">Ampliar imagem</button><details id="visualText" class="vis-text"><summary>Enunciado em texto</summary><div id="visualStem"></div></details></div></div><div class="answer-side"><div class="options" id="options" role="group" aria-label="Alternativas"></div><div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div></div></div><div class="nav"><div class="nav-left"><button id="prev" class="btn">Anterior</button><button id="markToggle" class="text-btn mark-toggle" type="button" aria-pressed="false" title="Arraste o texto para a direita para marcar e para a esquerda para apagar">Marca-texto</button><button id="retry" class="text-btn" hidden>Refazer</button><button id="readFull" class="text-btn" hidden>Leitura completa</button></div><button id="next" class="btn primary">Próxima →</button></div></div><div class="empty" id="empty" hidden><h2 id="emptyTitle"></h2><p id="emptyText"></p><button class="btn primary" id="allQuestions">Ver todas as questões</button></div></section>
+<div class="footer-row"><div id="total"></div><button class="text-btn" id="aboutButton">Fontes</button><form class="jump" id="jumpForm"><label for="jump">Ir à questão</label><input id="jump" type="number" inputmode="numeric" min="1" required><button type="submit">Ir</button></form></div></section>
+<section id="statsView" hidden aria-label="Meu desempenho"><h1 class="page-title">Meu desempenho</h1><p class="muted">Descubra os assuntos que precisam de mais atenção.</p><div class="stats"><div class="stat"><b id="statDone">0</b><span>Questões respondidas</span></div><div class="stat"><b id="statAcc">—</b><span>Acerto nas tentativas</span></div><div class="stat"><b id="statWrong">0</b><span>Erros acumulados</span></div></div><section class="panel analysis-box"><h2 class="subhead">Assuntos com mais erros</h2><p class="muted">Ordenados pelo número de erros, incluindo questões refeitas. A porcentagem considera as tentativas de cada assunto.</p><div id="ranking"></div><button id="moreTopics" class="text-btn" hidden>Mostrar todos os assuntos</button></section><div class="actions"><button class="btn primary" id="reviewAll">Revisar questões erradas</button><button class="btn" id="exportProgress">Salvar progresso</button><button class="btn" id="importProgress">Restaurar progresso</button><input type="file" id="importFile" accept="application/json,.json" hidden><button class="text-btn danger" id="reset">Reiniciar estudo</button></div><p class="footnote" id="storageInfo">O progresso é salvo neste navegador e, quando online, no banco de dados. Use o backup para transferi-lo para outro aparelho.</p></section>
+<dialog id="aboutDialog" class="reading-dialog"><h2>Sobre as questões e fontes</h2><div class="reading-body"><p>Banco de estudo de 500 questões selecionadas para o Edital nº 01/2026: provas da Objetiva fornecidas pelo candidato, questões da apostila, questões adaptadas de concursos municipais de 2023 (Fundatec) e questões inéditas. Atalhos é um filtro adicional e não aumenta o total. Questões com imagens, gráficos e tabelas foram mantidas quando recuperadas e compatíveis com o edital.</p><p>Respostas das provas antigas seguem os gabaritos fornecidos, identificados como preliminares ou definitivos. As questões municipais de 2023 foram reescritas para estudo com base nos cadernos e no gabarito definitivo publicado pela Prefeitura; não são transcrições literais. Não foi localizado o caderno do concurso 01/2021 (prova em 2022), por isso não há questões atribuídas a essa edição. As explicações e dicas são material didático, não comentários oficiais. Para legislação municipal, confira a redação vigente: a íntegra consolidada do regime jurídico não pôde ser confirmada.</p><div class="sources" id="sources"></div><p id="offlineStatus"></p></div><button class="btn primary" id="closeAbout">Fechar</button></dialog></main>
+<dialog id="zoomDialog" class="zoom-dialog"><div class="zoom-scroll" id="zoomScroll"><img id="zoomImg" alt=""></div><div class="actions"><button class="btn" id="zoomToggle">Aumentar zoom</button><button class="btn primary" id="closeZoom">Fechar</button></div></dialog>
+<aside id="appPrompt" class="app-prompt" hidden aria-label="Convite do aplicativo"><button id="dismissPrompt" class="prompt-close" aria-label="Fechar convite">×</button><div class="prompt-head"><img src="/static/icons/icon-192.png" alt="" width="42" height="42"><div><strong id="promptTitle">Instalar aplicativo?</strong><p id="promptText">Estude com mais facilidade pelo app.</p></div></div><div class="prompt-actions"><button class="btn" id="laterPrompt">Agora não</button><button class="btn primary" id="promptAction">Instalar app</button></div></aside>
+<dialog id="installDialog"><h2 id="installTitle">Instalar no dispositivo</h2><p id="installText"></p><div class="actions"><button class="btn" id="markInstalled" hidden>Já instalei</button><button class="btn" id="tryOpen" hidden>Tentar abrir app</button><button class="btn primary" id="closeInstall">Fechar</button></div></dialog>
+<dialog id="readingDialog" class="reading-dialog"><h2 id="readingTitle">Texto de apoio</h2><div class="reading-body" id="readingBody"></div><div class="actions reading-actions"><button id="readingMarkToggle" class="text-btn mark-toggle" type="button" aria-pressed="false">Marca-texto</button><button class="btn primary" id="closeReading">Voltar à questão</button></div></dialog>
+<dialog id="explanationDialog" class="reading-dialog"><h2 id="explanationTitle">Explicação</h2><div class="reading-body" id="explanationBody"></div><div class="actions"><button class="btn" id="closeExplanation">Voltar à questão</button><button class="btn primary" id="nextExplanation">Próxima questão</button></div></dialog>
+<script src="/static/js/pwa.js" defer></script><script src="/static/js/sync.js" defer></script><script src="/static/js/highlight.js" defer></script><script src="/static/js/app.js" defer></script></body></html>
