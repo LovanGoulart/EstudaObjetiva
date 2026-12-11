@@ -5,13 +5,15 @@ Sistema web responsivo para estudo do cargo de Técnico em Informática. Interfa
 ## Estrutura
 
 - `app.py`: servidor Python WSGI, rotas e API.
-- `database.py`: criação e leitura do banco SQLite.
+- `database.py`: criação e migração do banco SQLite.
+- `auth.py`: cadastro, autenticação, sessões e proteção de senha.
+- `data/explicacoes.json`: explicações revisadas, aplicadas automaticamente ao banco existente.
 - `data/estudos.sqlite3`: banco inicial com 500 questões e metadados; sem progresso de usuários.
 - `data/questoes.json`: fonte de dados para recriar um banco novo.
 - `templates/index.html`: interface.
 - `static/css/style.css`: estilos e ajuste à altura disponível.
 - `static/js/app.js`: questões, filtros, correção e desempenho.
-- `static/js/sync.js`: progresso local e sincronização anônima com SQLite.
+- `static/js/sync.js`: login/cadastro, progresso local por conta e sincronização com SQLite.
 - `static/js/highlight.js`: marca-texto por gesto, com armazenamento no progresso.
 - `static/js/pwa.js`: convite flutuante para instalar ou abrir o aplicativo.
 - `static/figuras/`, `static/icons/`: imagens e ícones.
@@ -58,7 +60,13 @@ O banco SQLite é aberto a partir do caminho absoluto da pasta do projeto e cria
 - A interface tenta encaixar enunciado e alternativas inteiros no espaço disponível, reduzindo margens e usando duas colunas em telas largas quando necessário. Textos de apoio extensos podem ser consultados em uma janela de leitura, e figuras podem ser ampliadas. Em telas muito pequenas ou questões excepcionalmente longas, a leitura completa permanece disponível; não há corte de texto para forçar o encaixe.
 - No navegador, o convite oferece instalação quando possível. Em navegadores compatíveis, abre o pedido nativo; nos demais, mostra instruções. Depois de detectar a instalação (ou da confirmação manual do usuário), oferece abertura pelo aplicativo. A captura de links é controlada pelo navegador/sistema operacional e não é garantida. No próprio PWA, o convite não aparece. O convite dispensado não reaparece por 24 horas.
 - Toque em **Marca-texto** para ativar. Arraste sobre o texto para a direita para destacar em amarelo e para a esquerda para apagar. No computador, faça o mesmo com o mouse. Toque novamente no botão para voltar a responder. O recurso funciona no enunciado, nas alternativas e nos textos de apoio; figuras são imagens e podem ser ampliadas, mas não recebem marcações de texto. As marcações são salvas no progresso, no banco e no backup.
-- Em modo offline após preparação do cache, o banco de questões fica disponível no dispositivo. Respostas são guardadas localmente e sincronizadas quando possível, com identificador aleatório por navegador, sem login. O banco de dados não fornece conta compartilhada entre dispositivos. Para transferir progresso, use Salvar/Restaurar progresso.
-- A primeira visita precisa de conexão; navegadores podem limpar os dados e cache locais. Em caso de conflito entre abas, faça backup antes de recarregar.
+- Em modo offline após autenticação online e preparação do cache, as questões e o progresso da última conta autenticada ficam disponíveis neste navegador até expirar a sessão local. O cadastro e a troca de conta exigem internet. Ao voltar à rede, o progresso sincroniza com o SQLite da conta. Em aparelho compartilhado, saia da conta enquanto estiver online; os dados locais não são criptografados. Use uma senha exclusiva de 8 a 128 caracteres. Não há recuperação automática de senha nesta versão.
+- A primeira visita precisa de conexão; navegadores podem limpar os dados e cache locais. Se outro aparelho alterou o progresso, recarregue para reconciliar as alterações feitas em questões distintas. Quando duas edições alteram a mesma questão, prevalece a alteração local ainda não sincronizada. Exporte um backup em caso de dúvida.
+- Ao criar conta, a opção de importar o progresso anônimo anterior aparece se o navegador tiver dados antigos. Só use esta opção no seu próprio aparelho.
+- A cada entrada e troca de matéria, as questões são embaralhadas sem mudar a identificação, gabarito ou marcações. A lista de questões indica acertos e erros. Desmarcar uma ou todas as respostas mantém as tentativas históricas e os destaques; Reiniciar estudo apaga também o histórico.
 
 As 500 questões e respectivas fontes são do material anterior; a legislação municipal deve ser confrontada com o texto vigente.
+
+## Atualização com login (branch atual)
+
+Substitua apenas os arquivos do pacote de atualização nas mesmas pastas do repositório. Faça backup do SQLite antes do deploy. No PythonAnywhere, mantenha `from app import application` no WSGI, ative Force HTTPS e clique em Reload após o git pull. As tabelas de contas, sessões e progresso são criadas automaticamente; os comentários revisados são atualizados por ID. Não envie o banco real ao GitHub. Se o PWA exibir uma versão antiga, feche e reabra o aplicativo conectado à internet para atualizar o cache.

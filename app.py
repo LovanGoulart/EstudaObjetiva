@@ -3,6 +3,10 @@ import hashlib
 import json
 import mimetypes
 import re
+import secrets
+import sqlite3
+import time
+import auth
 from pathlib import Path
 from wsgiref.simple_server import make_server
 from database import ROOT, connect, dump, get_bank, init_db
@@ -22,9 +26,9 @@ def respond(start_response, status, content, content_type, headers=(), head=Fals
     return [b'' if head else content]
 
 
-def js_response(start_response, status, value, head=False, public=False):
+def js_response(start_response, status, value, head=False, public=False, extra=()):
     return respond(start_response, status, dump(value), 'application/json; charset=utf-8',
-                   [('Cache-Control', 'no-cache' if public else 'no-store')], head=head)
+                   [('Cache-Control', 'no-cache' if public else 'no-store'), *extra], head=head)
 
 
 def serve(start_response, file, head=False, cache='no-cache', extra=()):
@@ -93,43 +97,122 @@ def clean_state(state, db):
     deck = state.get('deckIds', [])
     deck = list(dict.fromkeys(x for x in deck if isinstance(x,str) and x in ids)) if isinstance(deck,list) else []
     current, cat, topic, mode = (state.get(k) for k in ('current','subject','topic','mode'))
-    return {'answers':answers, 'history':hist, 'highlights':marks,
+    orders = {}
+    if isinstance(state.get('orders'),dict):
+        for cat, seq in state['orders'].items():
+            if cat in CATEGORIES and isinstance(seq,list):
+                orders[cat] = list(dict.fromkeys(x for x in seq if isinstance(x,str) and x in ids))
+    return {'answers':answers, 'history':hist, 'highlights':marks, 'orders':orders,
             'subject':cat if isinstance(cat,str) and cat in CATEGORIES else 'Conhecimentos específicos',
-            'mode':mode if isinstance(mode,str) and mode in ('all','pending','wrong') else 'all',
+            'mode':mode if isinstance(mode,str) and mode in ('all','pending','wrong','answered','incorrect') else 'all',
             'topic':topic if isinstance(topic,str) and topic in topics else '',
             'view':'stats' if state.get('view') == 'stats' else 'study',
             'current':current if isinstance(current,str) and current in ids else None,
             'deckIds':deck}
 
 
-def progress(environ, start_response, method):
-    key = device_hash(environ)
-    if not key:
-        return js_response(start_response, '401 Unauthorized', {'erro':'Identificador anônimo inválido.'})
-    if method == 'GET':
+def read_json(environ):
+    if not auth.allowed_request(environ):
+        raise ValueError('Origem ou formato inválido.')
+    size = int(environ.get('CONTENT_LENGTH') or '0')
+    if size < 1 or size > MAX_BODY:
+        raise ValueError('Tamanho inválido.')
+    body = json.loads(environ['wsgi.input'].read(size))
+    if not isinstance(body,dict):
+        raise ValueError('Dados inválidos.')
+    return body
+
+
+def auth_api(environ, start_response, method, path):
+    reply = lambda status, value, extra=(): js_response(start_response,status,value,extra=extra)
+    if path == '/api/sessao' and method == 'GET':
         with connect() as db:
-            row = db.execute('SELECT updated_at, state FROM progress WHERE device_hash=?', (key,)).fetchone()
-        return js_response(start_response, '200 OK', {'state':json.loads(row['state']), 'updatedAt':row['updated_at']} if row else {'state':None,'updatedAt':0})
-    if method != 'PUT':
-        return js_response(start_response, '405 Method Not Allowed', {'erro':'Método inválido.'})
+            u = auth.current_user(environ,db)
+            if u:
+                return reply('200 OK',{'user':{'id':u['id'],'username':u['username']},'expiresAt':u['expires_at']*1000})
+        return reply('401 Unauthorized',{'erro':'Entre na sua conta.'})
+    if method != 'POST' or path not in ('/api/cadastro','/api/login','/api/sair'):
+        return reply('405 Method Not Allowed',{'erro':'Método inválido.'})
     try:
-        size = int(environ.get('CONTENT_LENGTH') or '0')
-        if size < 1 or size > MAX_BODY:
-            return js_response(start_response,'413 Payload Too Large',{'erro':'Tamanho inválido.'})
-        body = json.loads(environ['wsgi.input'].read(size))
-        updated = body.get('updatedAt')
-        if type(updated) is not int or not 0 < updated < 10**14:
-            raise ValueError('Data inválida')
+        body = read_json(environ)
+        if path == '/api/sair':
+            with connect() as db:
+                key = auth.read_token(environ)
+                if key:
+                    db.execute('DELETE FROM sessions WHERE token_hash=?',(key,))
+            return reply('200 OK',{'ok':True},[('Set-Cookie',auth.cookie(environ))])
+        username = auth.normalize_user(body.get('username'))
+        password = body.get('password')
+        if not auth.USER_RE.fullmatch(username) or not auth.password_valid(password):
+            return reply('400 Bad Request',{'erro':'Usuário: 3 a 32 letras sem acento, números, ponto, hífen ou _. Senha: 8 a 128 caracteres.'})
+        keys = auth.rate_keys(environ,username)
         with connect() as db:
-            state = clean_state(body.get('state'), db)
-            db.execute('BEGIN IMMEDIATE')
-            row = db.execute('SELECT updated_at, state FROM progress WHERE device_hash=?',(key,)).fetchone()
-            if row and row['updated_at'] > updated:
-                return js_response(start_response,'409 Conflict',{'state':json.loads(row['state']),'updatedAt':row['updated_at']})
-            db.execute('''INSERT INTO progress(device_hash,updated_at,state) VALUES (?,?,?)
-                ON CONFLICT(device_hash) DO UPDATE SET updated_at=excluded.updated_at,state=excluded.state,synced_at=CURRENT_TIMESTAMP''',
-                (key,updated,dump(state)))
-        return js_response(start_response,'200 OK',{'updatedAt':updated})
+            if auth.is_limited(db, keys):
+                return reply('429 Too Many Requests',{'erro':'Muitas tentativas. Tente novamente em 10 minutos.'})
+            row = db.execute('SELECT * FROM users WHERE username=?',(username,)).fetchone()
+        if path == '/api/login':
+            # Executa o mesmo trabalho criptográfico mesmo se a conta não existir.
+            salt = bytes.fromhex(row['salt']) if row else b'\x00'*16
+            expected = row['password_hash'] if row else '0'*64
+            import hmac
+            if not (hmac.compare_digest(auth.digest(password,salt),expected) and row):
+                with connect() as db: auth.record_failure(db,keys)
+                return reply('401 Unauthorized',{'erro':'Usuário ou senha incorretos.'})
+            with connect() as db:
+                db.execute('DELETE FROM auth_attempts WHERE key=?',(keys[1],))
+                header, expires = auth.issue_session(environ,db,row['id'])
+            uid = row['id']
+        else:
+            salt = secrets.token_bytes(16)
+            password_hash = auth.digest(password,salt)
+            with connect() as db:
+                db.execute('BEGIN IMMEDIATE')
+                if db.execute('SELECT 1 FROM users WHERE username=?',(username,)).fetchone():
+                    auth.record_failure(db,keys)
+                    return reply('409 Conflict',{'erro':'Este nome de usuário já está em uso.'})
+                uid = db.execute('INSERT INTO users(username,salt,password_hash) VALUES (?,?,?)',(username,salt.hex(),password_hash)).lastrowid
+                # Importação opcional do progresso anônimo anterior, somente na criação da conta.
+                legacy = body.get('legacy')
+                if isinstance(legacy,dict):
+                    state = legacy.get('state')
+                    token = legacy.get('token')
+                    if isinstance(token,str) and auth.TOKEN_RE.fullmatch(token):
+                        old = db.execute('SELECT updated_at,state FROM progress WHERE device_hash=?',(auth.token_hash(token),)).fetchone()
+                        stamp = legacy.get('updatedAt')
+                        if old and (not isinstance(state,dict) or type(stamp) is not int or old['updated_at']>stamp):
+                            state = json.loads(old['state'])
+                    if isinstance(state,dict):
+                        db.execute('INSERT INTO account_progress(user_id,revision,state) VALUES (?,1,?)',(uid,dump(clean_state(state,db))))
+                header, expires = auth.issue_session(environ,db,uid)
+        return reply('200 OK',{'user':{'id':uid,'username':username},'expiresAt':expires*1000},[('Set-Cookie',header)])
+    except (ValueError, TypeError, AttributeError, UnicodeError):
+        return reply('400 Bad Request',{'erro':'Dados inválidos.'})
+
+
+def progress(environ, start_response, method):
+    try:
+        body = read_json(environ) if method=='PUT' else None
+        if method not in ('GET','PUT'):
+            return js_response(start_response,'405 Method Not Allowed',{'erro':'Método inválido.'})
+        with connect() as db:
+            if method=='PUT': db.execute('BEGIN IMMEDIATE')
+            u = auth.current_user(environ,db)
+            if not u:
+                return js_response(start_response,'401 Unauthorized',{'erro':'Entre na sua conta.'})
+            row = db.execute('SELECT revision,state FROM account_progress WHERE user_id=?',(u['id'],)).fetchone()
+            old = {'state':json.loads(row['state']),'revision':row['revision'],'userId':u['id']} if row else {'state':None,'revision':0,'userId':u['id']}
+            if method=='GET':
+                return js_response(start_response,'200 OK',old)
+            # Evita que uma aba ou conta anterior grave no perfil errado.
+            if body.get('userId') != u['id']:
+                return js_response(start_response,'403 Forbidden',{'erro':'Conta diferente. Entre novamente.'})
+            if type(body.get('revision')) is not int or body['revision'] != old['revision']:
+                return js_response(start_response,'409 Conflict',old)
+            state = clean_state(body.get('state'),db)
+            revision = old['revision']+1
+            db.execute("""INSERT INTO account_progress(user_id,revision,state) VALUES (?,?,?)
+                ON CONFLICT(user_id) DO UPDATE SET revision=excluded.revision,state=excluded.state,synced_at=CURRENT_TIMESTAMP""",(u['id'],revision,dump(state)))
+        return js_response(start_response,'200 OK',{'revision':revision,'state':state})
     except (ValueError, TypeError, AttributeError, UnicodeError):
         return js_response(start_response,'400 Bad Request',{'erro':'Progresso inválido.'})
 
@@ -138,6 +221,8 @@ def application(environ, start_response):
     method = environ.get('REQUEST_METHOD','GET').upper()
     path = environ.get('PATH_INFO','/')
     head = method == 'HEAD'
+    if path in ('/api/sessao','/api/login','/api/cadastro','/api/sair'):
+        return auth_api(environ,start_response,method,path)
     if path == '/api/progresso':
         return progress(environ, start_response, method)
     if method not in ('GET','HEAD'):
@@ -151,6 +236,9 @@ def application(environ, start_response):
         return serve(start_response, ROOT / 'manifest.webmanifest', head)
     if path == '/sw.js':
         return serve(start_response, ROOT / 'sw.js', head, extra=[('Service-Worker-Allowed','/')])
+    # URL versionada: contorna o cache de scripts do service worker anterior.
+    if path.startswith('/v3/static/'):
+        path = path[3:]
     if path.startswith('/static/'):
         file = (STATIC / path[len('/static/'):]).resolve()
         if file.is_relative_to(STATIC):
