@@ -26,7 +26,7 @@
     const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     $('installTitle').textContent=openApp?'Abrir o aplicativo':'Instalar no dispositivo';
     $('installText').textContent=openApp?
-      (ios?'Abra o ícone Novo Cabrais na tela de início do iPhone ou iPad.': 'Use o ícone Novo Cabrais no menu Iniciar, na área de trabalho ou na tela inicial. Se o navegador oferecer “Abrir no aplicativo”, escolha essa opção. O navegador controla a abertura automática.'):
+      (ios?'Abra o ícone Foco Concursos na tela de início do iPhone ou iPad.': 'Use o ícone Foco Concursos no menu Iniciar, na área de trabalho ou na tela inicial. Se o navegador oferecer “Abrir no aplicativo”, escolha essa opção. O navegador controla a abertura automática.'):
       (!window.isSecureContext?'A instalação exige uma página HTTPS ou localhost.':ios?'Abra no Safari, toque em Compartilhar, escolha Adicionar à Tela de Início e confirme.':'No Chrome ou Edge, abra o menu do navegador e escolha Instalar aplicativo ou Adicionar à tela inicial.');
     $('markInstalled').hidden=openApp||!window.isSecureContext;
     $('tryOpen').hidden=!openApp;
